@@ -1,0 +1,41 @@
+# 이곳으로 오는 주소 ⇨ https://bit.ly/git-stree
+
+# 설치해주세요.
+- git : https://git-scm.com/
+- sourcetree : https://www.sourcetreeapp.com/
+- vscode : https://code.visualstudio.com/
+
+# 가입해주세요
+- http://github.com
+
+# ScreenShot
+<img width="360" src="https://user-images.githubusercontent.com/303822/62588950-95742200-b902-11e9-9a8f-c0f59037bd15.png">
+<img width="640" src="https://user-images.githubusercontent.com/303822/62588949-93aa5e80-b902-11e9-9429-65915c1f5703.png">
+
+# 혼자 공부하는 법 
+- https://opentutorials.org/module/3733
+
+# 손깃
+- https://www.dropbox.com/sh/39x2r9ka2ejp6sn/AACD0JLH6s6dHgKA0ctfJkeFa?dl=0
+
+# 수련
+1. 프로젝트 폴더를 만든다. 
+1. 폴더를 저장소로 지정한다. (git init)
+1. 파일을 수정한다. 
+1. 커밋에 포함시키고 싶은 파일을 스테이지로 등록한다. (git add)
+1. 커밋한다. (git commit)
+1. 시간 여행을 해본다 (HEAD를 옮긴다. => git checkout)
+1. 시간 여행을 끝낸다. (git checkout master)
+1. 버전을 취소한다. (master를 옮긴다. => git reset --hard )
+1. 버전을 복구한다. (작업 내역을 조회한다. => git reflog)
+1. 실험적인 작업을 시작하기 위해서 브랜치를 만든다(git branch exp)
+1. 실험적인 작업 브랜치에서 커밋한다. (git checkout exp)
+1. 마스터에서 작업을 한다. (git checkout master)
+1. 마스터로 실험을 병합한다. (git checkout master && git merge exp)
+1. 충돌 상황을 만들어 본다. (3 way merge의 개념을 활용한다)
+1. 원격 저장소를 만든다. (github.com, gitlab.com)
+1. 지역 저장소에 원격 저장소를 연결한다. (git remote add origin 원격 저장소의 주소)
+1. 지역 저장소의 비밀번호를 원격 저장소에 등록한다. (ssh-keygen, id_rsa.pub 파일을 github의 계정에 ssh 키로 등록한다)
+1. 지역 저장소의 브랜치와 원격 저장소의 브랜치를 연결한다. (git push -u origin master)
+1. 동료를 추가한다. (github의 setting의 collaborators에 동료의 계정을 추가한다)
+1. 충돌 상황을 만들어본다. 
