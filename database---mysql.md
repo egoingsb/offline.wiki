@@ -8,6 +8,11 @@
 ## vscode
 - https://code.visualstudio.com
 
+## 실행 
+### mac
+`cd /Applications/mampstack-7.1.14-0/mysql/bin`
+
+
 # 혼자 공부하는 방법
 * database1 : https://opentutorials.org/course/3162
 * mysql : https://opentutorials.org/course/3161
