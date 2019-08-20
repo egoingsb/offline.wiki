@@ -8,13 +8,14 @@
 ## vscode
 - https://code.visualstudio.com
 
-## 실행 
+# 실행 
 ### mac
 `cd /Applications/mampstack-7.1.14-0/mysql/bin`
 ### windows
 `cd C:\Bitnami\wampstack-7.1.26-0\mysql\bin`
 
-## 실습코드
+# 실습코드
+## sql
 ```
 create table topic(
     id int not null,
@@ -50,6 +51,20 @@ UPDATE topic SET author_id = 1 WHERE id = 1;
 UPDATE topic SET author_id = 1 WHERE id = 2;
 UPDATE topic SET author_id = 2 WHERE id = 3;
 SELECT * FROM topic LEFT JOIN author ON topic.author_id = author.id;
+```
+## php
+```
+<ul>
+<?php
+$dbname = '';
+$conn = mysqli_connect('127.0.0.1', 'root', '111111');
+mysqli_select_db($conn, $dbname);
+$result = mysqli_query($conn, "SELECT * FROM topic");
+while($row = mysqli_fetch_array($result)){
+    echo "<li>{$row['title']}</li>";
+}
+?>
+</ul>
 ```
 
 # 혼자 공부하는 방법
