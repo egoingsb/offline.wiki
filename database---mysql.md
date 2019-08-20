@@ -14,6 +14,43 @@
 ### windows
 `cd C:\Bitnami\wampstack-7.1.26-0\mysql\bin`
 
+## 실습코드
+```
+create table topic(
+    id int not null,
+    title varchar(20) not null,
+    description text null,
+    author_name varchar(30) not null,
+    author_profile varchar(100),
+    created datetime
+);
+ALTER TABLE `topic` ADD PRIMARY KEY( `id`);
+ALTER TABLE `topic` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+INSERT INTO topic (title, description, created, author_name, author_profile) VALUES('MySQL', 'MySQL is ...', NOW(), 'egoing', 'web developer');
+INSERT INTO topic (title, description, created, author_name, author_profile) VALUES('ORACLE', 'ORACLE is ...', NOW(), 'egoing', 'web developer');
+INSERT INTO topic (title, description, created, author_name, author_profile) VALUES('SQL Server', 'SQL Server is ...', NOW(), 'duru', 'DBA');
+INSERT INTO topic (title, description, created, author_name, author_profile) VALUES('MongoDB', 'MongoDB is ...', NOW(), 'khan', 'DBA');
+SELECT id,title,created FROM topic WHERE id > 1 ORDER BY id DESC;
+UPDATE topic SET title = 'Oracle' WHERE id = 2;
+DELETE FROM topic WHERE id = 4;
+CREATE TABLE `author` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(30) NOT NULL,
+  `profile` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ;
+INSERT INTO author (id, name, profile) VALUES(1, 'egoing', 'web developer');
+INSERT INTO author (id, name, profile) VALUES(2, 'duru', 'DBA');
+INSERT INTO author (id, name, profile) VALUES(3, 'khan', 'MongoDB admin');
+ALTER TABLE `topic` ADD `author_id` INT NOT NULL AFTER `created`;
+ALTER TABLE `topic`
+  DROP `author_name`,
+  DROP `author_profile`;
+UPDATE topic SET author_id = 1 WHERE id = 1;
+UPDATE topic SET author_id = 1 WHERE id = 2;
+UPDATE topic SET author_id = 2 WHERE id = 3;
+SELECT * FROM topic LEFT JOIN author ON topic.author_id = author.id;
+```
 
 # 혼자 공부하는 방법
 * database1 : https://opentutorials.org/course/3162
