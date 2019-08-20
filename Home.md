@@ -1,2 +1,2 @@
-[[database - mysql]]
-[[git - sourcetree]]
+* [[database - mysql]]
+* [[git - sourcetree]]
