@@ -57,3 +57,6 @@ SELECT * FROM topic LEFT JOIN author ON topic.author_id = author.id;
 * mysql : https://opentutorials.org/course/3161
 * 지식지도 : https://seomal.org
 
+# 문제해결
+- php가 데이터베이스와 상호작용을 할 때 느리다면 localhost -> 127.0.0.1로 hostname을 변경해보세요. 
+- phpMyAdmin이 느리다면 app/phpmyadmin/htdocs/config.inc.php 의 내용 중 일부를 `$cfg['Servers'][$i]['host'] = '127.0.0.1';`로 변경해주세요. 
