@@ -7,6 +7,8 @@
 - Linux : https://bitnami.com/stack/lamp
 ## vscode
 - https://code.visualstudio.com
+## MySQL WorkBench
+- https://dev.mysql.com/downloads/workbench/
 
 # 실행 
 ### mac
