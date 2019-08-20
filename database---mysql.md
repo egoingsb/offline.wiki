@@ -11,6 +11,8 @@
 ## 실행 
 ### mac
 `cd /Applications/mampstack-7.1.14-0/mysql/bin`
+### windows
+`cd C:\Bitnami\wampstack-7.1.26-0\mysql\bin`
 
 
 # 혼자 공부하는 방법
