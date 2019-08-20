@@ -2,7 +2,6 @@
 # 데이터베이스 정보 공유 페이지
 
 # 설치해주세요.
-## bitnami amp statck
 - Windows : https://bitnami.com/stack/wamp
 - MacOS : https://bitnami.com/stack/mamp
 - Linux : https://bitnami.com/stack/lamp
