@@ -12,9 +12,15 @@
 
 # 실행 
 ### mac
-`cd /Applications/mampstack-7.1.14-0/mysql/bin`
+```
+cd /Applications/mampstack-7.1.14-0/mysql/bin
+./mysql -uroot -p 
+```
 ### windows
-`cd C:\Bitnami\wampstack-7.1.26-0\mysql\bin`
+```
+cd C:\Bitnami\wampstack-7.1.26-0\mysql\bin
+mysql -uroot -p
+```
 
 # 실습코드
 ## sql
