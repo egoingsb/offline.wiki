@@ -2,6 +2,7 @@
 
 # 설치해주세요.
 ## bitnami amp stack
+설치시 아이디 비밀번호는 root / 111111 로 해주세요. 
 - Windows : https://bitnami.com/stack/wamp
 - MacOS : https://bitnami.com/stack/mamp
 - Linux : https://bitnami.com/stack/lamp
