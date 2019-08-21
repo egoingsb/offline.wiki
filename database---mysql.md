@@ -84,3 +84,9 @@ while($row = mysqli_fetch_array($result)){
 # 문제해결
 - php가 데이터베이스와 상호작용을 할 때 느리다면 localhost -> 127.0.0.1로 hostname을 변경해보세요. 
 - phpMyAdmin이 느리다면 app/phpmyadmin/htdocs/config.inc.php 의 내용 중 일부를 `$cfg['Servers'][$i]['host'] = '127.0.0.1';`로 변경해주세요. 
+
+# 수련합시다
+1. 데이터베이스를 설치합니다.
+1. DB에 접속합니다. => mysql -uroot -p
+1. 스키마를 생성합니다. => CREATE DATABASE dbname;
+1. 스키마를 사용합니다. => USE dbname;
