@@ -85,6 +85,9 @@ echo "{$row['description']}";
 ?>
 ```
 
+#JOIN 연습장
+https://docs.google.com/spreadsheets/d/1fyO9RdtExVdEgVGFtmsldA-c-rSC_5tauPF5Fnx0GeM/edit?usp=sharing
+
 # 혼자 공부하는 방법
 * database1 : https://opentutorials.org/course/3162
 * mysql : https://opentutorials.org/course/3161
