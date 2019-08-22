@@ -79,6 +79,7 @@ while($row = mysqli_fetch_array($result)){
 # 혼자 공부하는 방법
 * database1 : https://opentutorials.org/course/3162
 * mysql : https://opentutorials.org/course/3161
+* 릴레이셔널 데이터 모델링 : https://opentutorials.org/module/4134
 * 지식지도 : https://seomal.org
 
 # 문제해결
