@@ -65,15 +65,23 @@ SELECT * FROM topic LEFT JOIN author ON topic.author_id = author.id;
 ```
 <ul>
 <?php
-$dbname = '';
 $conn = mysqli_connect('127.0.0.1', 'root', '111111');
-mysqli_select_db($conn, $dbname);
+mysqli_select_db($conn, 'fbin2');
 $result = mysqli_query($conn, "SELECT * FROM topic");
 while($row = mysqli_fetch_array($result)){
-    echo "<li>{$row['title']}</li>";
+    echo "
+            <li><a href=\"topic.php?id={$row['id']}\">{$row['title']}</a></li>";
 }
 ?>
 </ul>
+
+<?php
+$sql = "SELECT * FROM topic WHERE id = {$_GET['id']}";
+$result = mysqli_query($conn, $sql);
+$row = mysqli_fetch_array($result);
+echo "<h1>{$row['title']}</h1>";
+echo "{$row['description']}";
+?>
 ```
 
 # 혼자 공부하는 방법
