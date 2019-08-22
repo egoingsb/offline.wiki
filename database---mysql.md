@@ -62,6 +62,7 @@ UPDATE topic SET author_id = 2 WHERE id = 3;
 SELECT * FROM topic LEFT JOIN author ON topic.author_id = author.id;
 ```
 ## php
+topic.php?id=글의 아이디 값
 ```
 <ul>
 <?php
