@@ -125,4 +125,5 @@ grant all privileges on *.* to 'root'@'%';
 1. 표를 SQL로 분해한다. 
 1. 표를 수동으로 합성해본다. 
 1. 표를 SQL로 합성한다. => SELECT ... LEFT JOIN ... 
-
+1. 업무파악 : 나의 서비스를 간단하게 만들어본다. 
+1. 개념적 데이터 모델링 : 내가 만든 서비스의 Entity를 뽑고, Attribute를 붙이고, Relational을 연결해보면서 ERD를 그려봅니다. 
