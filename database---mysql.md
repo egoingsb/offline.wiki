@@ -100,9 +100,13 @@ https://docs.google.com/spreadsheets/d/1fyO9RdtExVdEgVGFtmsldA-c-rSC_5tauPF5Fnx0
 - MySQL WorkBench 로 접속할 때 Host '127.0.0.1' is not allowed to connect to this MySQL server가 나타나면 hostname을 localhost로 접속을 시도해주세요. 동일한 에러가 발생한다면 아래와 같은 명령을 통해서 root가 모든 client의 hostname에서 접속이 가능하게 허용해주시면 해결 될수도 있습니다.
 ```
 SELECT Host,User,plugin,authentication_string FROM mysql.user;
-update mysql.user set Host='%' WHERE User = ‘root’;
+update mysql.user set Host='%' WHERE User = 'root';
 FLUSH PRIVILEGES;
 SELECT Host,User,plugin,authentication_string FROM mysql.user;
+```
+
+```
+grant all privileges on *.* to 'root'@'%';
 ```
 
 
