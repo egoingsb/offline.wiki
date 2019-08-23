@@ -97,6 +97,14 @@ https://docs.google.com/spreadsheets/d/1fyO9RdtExVdEgVGFtmsldA-c-rSC_5tauPF5Fnx0
 # 문제해결
 - php가 데이터베이스와 상호작용을 할 때 느리다면 localhost -> 127.0.0.1로 hostname을 변경해보세요. 
 - phpMyAdmin이 느리다면 app/phpmyadmin/htdocs/config.inc.php 의 내용 중 일부를 `$cfg['Servers'][$i]['host'] = '127.0.0.1';`로 변경해주세요. 
+- MySQL WorkBench 로 접속할 때 Host '127.0.0.1' is not allowed to connect to this MySQL server가 나타나면 hostname을 localhost로 접속을 시도해주세요. 동일한 에러가 발생한다면 아래와 같은 명령을 통해서 root가 모든 client의 hostname에서 접속이 가능하게 허용해주시면 해결 될수도 있습니다.
+```
+SELECT Host,User,plugin,authentication_string FROM mysql.user;
+update mysql.user set Host='%' WHERE User = ‘root’;
+FLUSH PRIVILEGES;
+SELECT Host,User,plugin,authentication_string FROM mysql.user;
+```
+
 
 # 수련합시다
 1. 데이터베이스를 설치합니다.
