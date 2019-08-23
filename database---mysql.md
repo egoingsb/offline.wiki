@@ -6,10 +6,14 @@
 - Windows : https://bitnami.com/stack/wamp
 - MacOS : https://bitnami.com/stack/mamp
 - Linux : https://bitnami.com/stack/lamp
+
 ## vscode
 - https://code.visualstudio.com
 ## MySQL WorkBench
 - https://dev.mysql.com/downloads/workbench/
+
+# 관계형 데이터 모델링 PPT 
+- https://www.dropbox.com/s/fm1rb5i51e7oejd/keynote.pptx?dl=0
 
 # 실행 
 ### mac
