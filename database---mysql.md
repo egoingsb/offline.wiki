@@ -15,6 +15,8 @@
 # 관계형 데이터 모델링 PPT 
 - https://www.dropbox.com/s/fm1rb5i51e7oejd/keynote.pptx?dl=0
 
+# 정규화 연습장 
+- https://docs.google.com/spreadsheets/d/1zmN7qQYjKGkQW0aSKFQxEJ-yLVXYM27AHgnsybJGvFM/edit?usp=sharing
 # 실행 
 ### mac
 ```
