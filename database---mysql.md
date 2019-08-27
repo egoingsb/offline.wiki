@@ -116,8 +116,8 @@ grant all privileges on *.* to 'root'@'%';
 ```
 
 # 대용량 데이터베이스 샘플
-https://github.com/egoingsb/offline/raw/master/mysql/employees.zip
-employees 스키마를 생성한 후에 MySQL Workbench의 Menu>Server>Data import를 하시면 됩니다. 
+- https://github.com/egoingsb/offline/raw/master/mysql/employees.zip
+- employees 스키마를 생성한 후에 MySQL Workbench의 Menu>Server>Data import를 하시면 됩니다. 
 
 # 수련합시다
 1. 데이터베이스를 설치합니다.
