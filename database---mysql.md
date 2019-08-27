@@ -115,7 +115,7 @@ SELECT Host,User,plugin,authentication_string FROM mysql.user;
 grant all privileges on *.* to 'root'@'%';
 ```
 
-# 대용량 데이터베이스 
+# 대용량 데이터베이스 샘플
 https://github.com/egoingsb/offline/raw/master/mysql/employees.zip
 
 # 수련합시다
