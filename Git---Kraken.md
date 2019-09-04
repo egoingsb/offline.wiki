@@ -1,4 +1,4 @@
-# 이곳으로 오는 주소 ⇨ http://bit.ly/-kraken
+# 이곳으로 오는 주소 ⇨ http://bit.ly/-git-kraken
 
 # 가입해주세요
 - http://github.com
