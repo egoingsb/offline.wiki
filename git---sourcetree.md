@@ -4,6 +4,7 @@
 - git : https://git-scm.com/
 - sourcetree : https://www.sourcetreeapp.com/
 - vscode : https://code.visualstudio.com/
+- snipaste : https://www.snipaste.com/ (스크린캡처 프로그램. 안하셔도 됩니다)
 
 # 가입해주세요
 - http://github.com
