@@ -15,8 +15,9 @@
 # 혼자 공부하는 법 
 - https://opentutorials.org/module/3733
 
-# 손깃
-- https://www.dropbox.com/sh/39x2r9ka2ejp6sn/AACD0JLH6s6dHgKA0ctfJkeFa?dl=0
+# git 기본 에디터를 vscode로 변경
+git config --global core.editor "code --wait"
+
 
 # 수련
 1. 프로젝트 폴더를 만든다. 
