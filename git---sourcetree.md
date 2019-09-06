@@ -14,7 +14,8 @@
 <img width="640" src="https://user-images.githubusercontent.com/303822/62588949-93aa5e80-b902-11e9-9429-65915c1f5703.png">
 
 # 혼자 공부하는 법 
-- https://opentutorials.org/module/3733
+- git 온라인 강의 입구 : https://opentutorials.org/module/3733
+- 지식지도 : https://seomal.org
 - gerrit : https://www.youtube.com/watch?v=Jv3ggQw7Eio
 
 # git 기본 에디터를 vscode로 변경
