@@ -15,6 +15,7 @@
 
 # 혼자 공부하는 법 
 - https://opentutorials.org/module/3733
+- gerrit : https://www.youtube.com/watch?v=Jv3ggQw7Eio
 
 # git 기본 에디터를 vscode로 변경
 git config --global core.editor "code --wait"
@@ -41,3 +42,4 @@ git config --global core.editor "code --wait"
 1. 지역 저장소의 브랜치와 원격 저장소의 브랜치를 연결한다. (git push -u origin master)
 1. 동료를 추가한다. (github의 setting의 collaborators에 동료의 계정을 추가한다)
 1. 충돌 상황을 만들어본다. 
+
