@@ -7,3 +7,5 @@ http://bit.ly/_java_
 - eclipse : https://www.eclipse.org/downloads/
 - git : https://git-scm.com (설치할 때 NEXT 버튼만 누르시면 됩니다. 맥이나 리눅스 유저는 설치하지 않아도 됩니다)
 
+# sample code
+- GUI : https://github.com/egoing/java1/blob/master/HelloWorldGUI/HelloWorldGUIApp.java
