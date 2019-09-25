@@ -9,3 +9,6 @@ http://bit.ly/_java_
 
 # sample code
 - GUI : https://github.com/egoing/java1/blob/master/HelloWorldGUI/HelloWorldGUIApp.java
+
+# 혼자공부하기
+- https://www.youtube.com/playlist?list=PLnHqcMSifA_ZWxyTg-on3kusf9mwLJTxN
