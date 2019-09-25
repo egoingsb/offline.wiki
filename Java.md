@@ -12,3 +12,6 @@ http://bit.ly/_java_
 
 # 혼자공부하기
 - https://www.youtube.com/playlist?list=PLnHqcMSifA_ZWxyTg-on3kusf9mwLJTxN
+
+# 광주 자바 강의 소스코드
+- https://github.com/egoingsb/gwang-ju-java
