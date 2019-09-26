@@ -1,3 +1,3 @@
 * [[database - mysql]]
 * [[git - sourcetree]]
-* [[java - java]]
+* [java](https://github.com/egoingsb/offline/wiki/java)
