@@ -3,6 +3,7 @@
 # 설치해주세요.
 - git : https://git-scm.com/
 - sourcetree : https://www.sourcetreeapp.com/
+설치할 때 Registration 항목에서 bitbucket server 말고 bitbucket을 선택해주세요. bitbucket에 회원가입을 해야 설치할 수 있습니다. 인터넷 익스플로어와 같이 오래된 브라우저에서는 설치가 안되는 경우가 있습니다.크롬을 이용해주세요.  
 - vscode : https://code.visualstudio.com/
 - snipaste : https://www.snipaste.com/ (스크린캡처 프로그램. 안하셔도 됩니다)
 
