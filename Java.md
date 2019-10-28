@@ -14,5 +14,4 @@ http://bit.ly/_java_
 - https://www.youtube.com/playlist?list=PLnHqcMSifA_ZWxyTg-on3kusf9mwLJTxN
 
 # 광주 자바 강의 소스코드
-- https://github.com/egoingsb/gwang-ju-java
-- https://github.com/egoingsb/Web-container-CRUD-sample
+- https://www.dropbox.com/sh/sibtrli8wz91ct0/AADDuxR856NX0UNvDwGjd-qKa?dl=0
