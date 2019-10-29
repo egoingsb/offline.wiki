@@ -11,7 +11,7 @@ http://bit.ly/_java_
 - GUI : https://github.com/egoing/java1/blob/master/HelloWorldGUI/HelloWorldGUIApp.java
 
 # 혼자공부하기
-- https://www.youtube.com/playlist?list=PLnHqcMSifA_ZWxyTg-on3kusf9mwLJTxN
+- https://opentutorials.org/module/4294
 
 # 광주 자바 강의 소스코드
 - https://www.dropbox.com/sh/sibtrli8wz91ct0/AADDuxR856NX0UNvDwGjd-qKa?dl=0
