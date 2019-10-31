@@ -2,13 +2,15 @@
 http://bit.ly/_java_ 
 
 # 설치해주세요. 
-- Java : https://www.oracle.com/technetwork/java/javase/downloads/index.html (검색어 : java jdk download)
- (다운로드가 안되는 분은 아래 주소에서 다운로드 받아주세요. https://www.dropbox.com/sh/n3v6i2y99y2k45p/AACi_Et7unafMiujeahJ4D0Ka?dl=0)
-- eclipse : https://www.eclipse.org/downloads/
-- git : https://git-scm.com (설치할 때 NEXT 버튼만 누르시면 됩니다. 맥이나 리눅스 유저는 설치하지 않아도 됩니다)
+- Java : https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html <br>
+검색어 : java jdk download <br>
+1.8 버전을 권장합니다.
+- eclipse : https://www.eclipse.org/downloads/ <br>
+설치시 선택화면에서 Eclipse IDE for Java Developers를 선택합니다. 
 
 # sample code
-- GUI : https://github.com/egoing/java1/blob/master/HelloWorldGUI/HelloWorldGUIApp.java
+- GUI App 만들기 : https://github.com/egoing/java1/blob/master/HelloWorldGUI/HelloWorldGUIApp.java
+- Servlet App 만들기 : https://gist.github.com/egoing/0a919424cc49a457bc195ad3a06e5a9e
 
 # 혼자공부하기
 - https://opentutorials.org/module/4294
