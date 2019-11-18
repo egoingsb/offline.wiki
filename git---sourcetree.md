@@ -7,8 +7,16 @@
 - vscode : https://code.visualstudio.com/ (코드 에디터 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
 - snipaste : https://www.snipaste.com/ (스크린캡처 프로그램. 선택사항)
 - kdiff3 : http://kdiff3.sourceforge.net/ (비교 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
-한글 설정 : `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
-![kiff3](https://github.com/egoingsb/offline/blob/master/kdiff-merge-configure.png)
+```
+git config --global --add merge.tool kdiff3
+git config --global --add mergetool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
+git config --global --add mergetool.kdiff3.trustExitCode false
+
+git config --global --add diff.guitool kdiff3
+git config --global --add difftool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
+git config --global --add difftool.kdiff3.trustExitCode false
+```
+한글이 깨지는 경우 : `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
 
 # 가입해주세요
 - http://github.com
