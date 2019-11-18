@@ -127,3 +127,4 @@ git revert HEAD@{2};
 ### kdiff3 한글설정
 
 `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
+![kiff3](https://github.com/egoingsb/offline/blob/master/kdiff-merge-configure.png)
