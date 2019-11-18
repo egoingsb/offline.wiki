@@ -3,9 +3,12 @@
 # 설치해주세요.
 - git : https://git-scm.com/
 - sourcetree : https://www.sourcetreeapp.com/
-설치할 때 Registration 항목에서 bitbucket server 말고 bitbucket을 선택해주세요. bitbucket에 회원가입을 해야 설치할 수 있습니다. 인터넷 익스플로어와 같이 오래된 브라우저에서는 설치가 안되는 경우가 있습니다.크롬을 이용해주세요.  
-- vscode : https://code.visualstudio.com/ (코드 에디터 프로그램)
+설치할 때 Registration 항목에서 bitbucket server 말고 bitbucket을 선택해주세요. bitbucket에 회원가입을 해야 설치할 수 있습니다. 인터넷 익스플로어와 같이 오래된 브라우저에서는 설치가 안되는 경우가 있습니다.크롬을 이용해주세요. (깃 클라이언트. 강사가 설치를 요청할 때 설치해주세요.)
+- vscode : https://code.visualstudio.com/ (코드 에디터 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
 - snipaste : https://www.snipaste.com/ (스크린캡처 프로그램. 선택사항)
+- kdiff3 : http://kdiff3.sourceforge.net/ (비교 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
+한글 설정 : `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
+![kiff3](https://github.com/egoingsb/offline/blob/master/kdiff-merge-configure.png)
 
 # 가입해주세요
 - http://github.com
@@ -124,7 +127,3 @@ git commit -am "4";
 git revert HEAD@{2};
 # 1 - 2 - 4
 ```
-### kdiff3 한글설정
-
-`Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
-![kiff3](https://github.com/egoingsb/offline/blob/master/kdiff-merge-configure.png)
