@@ -70,8 +70,8 @@ git commit -am "m4";
 ```
 git revert HEAD@{2}
 ```
-#### 충돌이 나는 경우
-### 실험실
+### 충돌이 나는 경우
+#### 실험실
 ```
 git init;
 echo "" > revert.txt;
@@ -86,7 +86,7 @@ git commit -am "3";
 echo "4" > revert.txt;
 git commit -am "4";
 ```
-### 실행
+#### 실행
 ```
 git revert HEAD@{2};
 # 1 - 2 - 4
