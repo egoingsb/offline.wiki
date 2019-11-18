@@ -48,3 +48,25 @@ git config --global core.editor "code --wait"
 1. 동료를 추가한다. (github의 setting의 collaborators에 동료의 계정을 추가한다)
 1. 충돌 상황을 만들어본다. 
 
+# 실험실
+## revert 충돌 실험
+### 실험실
+```
+git init;
+echo "" > revert.txt;
+git add revert.txt;
+git commit -m "init";
+echo "1" > revert.txt;
+git commit -am "1";
+echo "2" > revert.txt;
+git commit -am "2";
+echo "3" > revert.txt;
+git commit -am "3";
+echo "4" > revert.txt;
+git commit -am "4";
+```
+### 실행
+```
+git revert HEAD@{2};
+# 1 - 2 - 4
+```
