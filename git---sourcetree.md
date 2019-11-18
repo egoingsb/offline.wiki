@@ -124,3 +124,6 @@ git commit -am "4";
 git revert HEAD@{2};
 # 1 - 2 - 4
 ```
+### kdiff3 한글설정
+
+`Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
