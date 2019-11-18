@@ -50,6 +50,27 @@ git config --global core.editor "code --wait"
 
 # 실험실
 ## revert 충돌 실험
+### 충돌 나지 않는 경우
+#### 실험실
+```
+git init;
+echo "1\n\n2\n\n3\n\n4" > revert.txt;
+git add revert.txt;
+git commit -m "init";
+echo "m1\n\n2\n\n3\n\n4" > revert.txt;
+git commit -am "m1";
+echo "m1\n\nm2\n\n3\n\n4" > revert.txt;
+git commit -am "m2";
+echo "m1\n\nm2\n\nm3\n\n4" > revert.txt;
+git commit -am "m3";
+echo "m1\n\nm2\n\nm3\n\nm4" > revert.txt;
+git commit -am "m4";
+```
+#### 실험
+```
+git revert HEAD@{2}
+```
+#### 충돌이 나는 경우
 ### 실험실
 ```
 git init;
