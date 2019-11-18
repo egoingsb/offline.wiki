@@ -49,6 +49,39 @@ git config --global core.editor "code --wait"
 1. 충돌 상황을 만들어본다. 
 
 # 실험실
+## rebase 충돌 실험
+### 충돌 나는 경우
+#### 실험실
+```
+git init;
+echo "1\n\n2\n\n3\n\n4" > rebase.txt;
+git add rebase.txt;
+git commit -m "init";
+git branch exp;
+echo "m1\n\n2\n\n3\n\n4" > rebase.txt;
+git commit -am "m1";
+echo "m1\n\nm2\n\n3\n\n4" > rebase.txt;
+git commit -am "m2";
+echo "m1\n\nm2\n\nm3\n\n4" > rebase.txt;
+git commit -am "m3";
+echo "m1\n\nm2\n\nm3\n\nm4" > rebase.txt;
+git commit -am "m4";
+git checkout exp;
+echo "e1\n\n2\n\n3\n\n4" > rebase.txt;
+git commit -am "e1";
+echo "e1\n\ne2\n\n3\n\n4" > rebase.txt;
+git commit -am "e2";
+echo "e1\n\ne2\n\ne3\n\n4" > rebase.txt;
+git commit -am "e3";
+echo "e1\n\ne2\n\ne3\n\ne4" > rebase.txt;
+git commit -am "e4";
+```
+#### 실험
+```
+git rebase master;
+git checkout master;
+git merge exp;
+```
 ## revert 충돌 실험
 ### 충돌 나지 않는 경우
 #### 실험실
