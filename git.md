@@ -20,6 +20,27 @@ git config --global --add difftool.kdiff3.trustExitCode false
 ```
 한글이 깨지는 경우 : `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
 
+# 문제 해결
+- git commit 명령을 입력했을 때 아래와 같은 오류가 나온다면
+```
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address
+```
+아래와 같이 자신의 이름과 이메일을 git에게 알려주시면 됩니다. 버전을 생성할 때 자동으로 사용할 이름과 이메일을 설정하는 화면입니다. 
+``` 
+$ git config --global user.name "John Doe"
+$ git config --global user.email johndoe@example.com
+```
+
 # 가입해주세요
 - http://github.com
 
