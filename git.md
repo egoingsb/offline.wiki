@@ -1,7 +1,7 @@
 # 이곳으로 오는 주소 ⇨ http://bit.ly/git-offline
 
 # 필수로 설치해주세요.
-- git : https://git-scm.com/ 
+- git : https://git-scm.com/ (기본 값으로 설치해주세요)
 - vscode : https://code.visualstudio.com/ (코드 에디터 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
 
 # 강사가 설치를 특별히 요청했을 때만 설치해주세요. 
