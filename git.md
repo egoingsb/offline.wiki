@@ -59,6 +59,8 @@ $ git config --global user.email johndoe@example.com
 # git 기본 에디터를 vscode로 변경
 git config --global core.editor "code --wait"
 
+# git 기본 에디터를 nano로 변경
+git config --global core.editor "nano"
 
 # 수련
 1. 프로젝트 폴더를 만든다. 
