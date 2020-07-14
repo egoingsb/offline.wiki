@@ -2,6 +2,9 @@
 아래 주소를 입력해서 이곳으로 올 수 있습니다. 
 ## http://bit.ly/-web1
 
+# 설치
+vscode : https://code.visualstudio.com/ (강사가 요청하는 경우 설치해주세요)
+
 # 수업 내용 미리보기
 https://www.youtube.com/watch?v=rRneN-WXm8g&list=PLuHgQVnccGMBEtd7U5G6u63B_FR_UaetA&index=7
 
@@ -11,6 +14,3 @@ https://www.youtube.com/watch?v=rRneN-WXm8g&list=PLuHgQVnccGMBEtd7U5G6u63B_FR_Ua
 
 # 메모장 사용법
 https://www.youtube.com/playlist?list=PLuHgQVnccGMCgE-Ci0lieFKT_dBtbsh_B
-
-# 설치
-vscode : https://code.visualstudio.com/ (강사가 요청하는 경우 설치해주세요)
