@@ -106,7 +106,7 @@ echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\n4" > work.txt;
 git commit -am "R3";
 echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR4" > work.txt;
 git commit -am "R4";
-echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR5" > work.txt;
+echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR45" > work.txt;
 git commit -am "R5";
 
 ```
