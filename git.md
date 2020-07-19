@@ -89,34 +89,34 @@ git config --global core.editor "nano"
 ### 충돌 나는 경우
 #### 실험실
 ```
-git init;
-echo "1\n\n2\n\n3\n\n4" > rebase.txt;
-git add rebase.txt;
-git commit -m "init";
-git branch exp;
-echo "m1\n\n2\n\n3\n\n4" > rebase.txt;
-git commit -am "m1";
-echo "m1\n\nm2\n\n3\n\n4" > rebase.txt;
-git commit -am "m2";
-echo "m1\n\nm2\n\nm3\n\n4" > rebase.txt;
-git commit -am "m3";
-echo "m1\n\nm2\n\nm3\n\nm4" > rebase.txt;
-git commit -am "m4";
-git checkout exp;
-echo "e1\n\n2\n\n3\n\n4" > rebase.txt;
-git commit -am "e1";
-echo "e1\n\ne2\n\n3\n\n4" > rebase.txt;
-git commit -am "e2";
-echo "e1\n\ne2\n\ne3\n\n4" > rebase.txt;
-git commit -am "e3";
-echo "e1\n\ne2\n\ne3\n\ne4" > rebase.txt;
-git commit -am "e4";
-```
-#### 실험
-```
-git rebase master;
 git checkout master;
-git merge exp;
+echo "1\n-\n-\n2\n-\n-\n3\n-\n-\n4\n-\n-\n5" > work.txt;
+git add work.txt;
+git commit -am "init";
+git branch -D left;
+git checkout -b left
+echo "1\n-\n-\nL2\n-\n-\n3\n-\n-\n4\n-\n-\n5" > work.txt
+git commit -am "L2";
+echo "1\n-\n-\nL2\n-\n-\n3\n-\n-\nL4\n-\n-\n5" > work.txt
+git commit -am "L4";
+git checkout master;
+git branch -D right;
+git checkout -b right;
+echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\n4\n-\n-\n5" > work.txt;
+git commit -am "R3";
+echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR4\n-\n-\n5" > work.txt;
+git commit -am "R4";
+echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR5\n-\n-\n5" > work.txt;
+git commit -am "R5";
+```
+#### 실험 1 - rebase 충돌
+```
+git checkout right;
+git rebase left;
+```
+#### 실험 2 - merge 충돌
+git checkout left;
+git merge right;
 ```
 ## revert 충돌 실험
 ### 충돌 나지 않는 경우
