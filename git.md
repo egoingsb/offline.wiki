@@ -115,6 +115,7 @@ git checkout right;
 git rebase left;
 ```
 #### 실험 2 - merge 충돌
+```
 git checkout left;
 git merge right;
 ```
