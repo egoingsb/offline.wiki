@@ -92,7 +92,7 @@ git config --global core.editor "nano"
 git checkout master;
 echo "1\n-\n-\n2\n-\n-\n3\n-\n-\n4" > work.txt;
 git add work.txt;
-git commit -am "init";
+git commit -am "start";
 git branch -D left;
 git checkout -b left
 echo "1\n-\n-\nL2\n-\n-\n3\n-\n-\n4" > work.txt
