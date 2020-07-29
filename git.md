@@ -96,7 +96,7 @@ git config --global core.editor "nano"
 # 실험실
 ## 자동으로 커밋 만들기
 ```for i in {a..f} ; do echo $i > $i.txt; git add $i.txt; git commit -m "$i"; done;```
-
+```for i in {a..f} ; do echo $i > foo.txt; git add foo.txt; git commit -m "$i"; done;```
 ## rebase 충돌 실험
 ### 충돌 나는 경우
 #### 실험실
