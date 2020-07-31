@@ -105,23 +105,77 @@ git config --global core.editor "nano"
 #### 실험실
 ```
 git checkout master;
-echo "1\n-\n-\n2\n-\n-\n3\n-\n-\n4" > work.txt;
+echo "1
+-
+-
+2
+-
+-
+3
+-
+-
+4" > work.txt;
 git add work.txt;
 git commit -am "start";
 git branch -D left;
 git checkout -b left
-echo "1\n-\n-\nL2\n-\n-\n3\n-\n-\n4" > work.txt
+echo "1
+-
+-
+L2
+-
+-
+3
+-
+-
+4" > work.txt
 git commit -am "L2";
-echo "1\n-\n-\nL2\n-\n-\n3\n-\n-\nL4" > work.txt
+echo "1
+-
+-
+L2
+-
+-
+3
+-
+-
+L4" > work.txt
 git commit -am "L4";
 git checkout master;
 git branch -D right;
 git checkout -b right;
-echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\n4" > work.txt;
+echo "1
+-
+-
+2
+-
+-
+R3
+-
+-
+4" > work.txt;
 git commit -am "R3";
-echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR4" > work.txt;
+echo "1
+-
+-
+2
+-
+-
+R3
+-
+-
+R4" > work.txt;
 git commit -am "R4";
-echo "1\n-\n-\n2\n-\n-\nR3\n-\n-\nR45" > work.txt;
+echo "1
+-
+-
+2
+-
+-
+R3
+-
+-
+R45" > work.txt;
 git commit -am "R5";
 
 ```
