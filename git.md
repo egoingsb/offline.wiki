@@ -9,6 +9,7 @@
 - sourcetree : https://www.sourcetreeapp.com/
 설치할 때 Registration 항목에서 bitbucket server 말고 bitbucket을 선택해주세요. bitbucket에 회원가입을 해야 설치할 수 있습니다. 인터넷 익스플로어와 같이 오래된 브라우저에서는 설치가 안되는 경우가 있습니다.크롬을 이용해주세요. (깃 클라이언트. 강사가 설치를 요청할 때 설치해주세요.)
 - kdiff3 : http://kdiff3.sourceforge.net/ (비교 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
+windows
 ```
 git config --global --add merge.tool kdiff3
 git config --global --add mergetool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
@@ -17,6 +18,15 @@ git config --global --add mergetool.kdiff3.trustExitCode false
 git config --global --add diff.guitool kdiff3
 git config --global --add difftool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
 git config --global --add difftool.kdiff3.trustExitCode false
+```
+macos 
+```
+git config --add merge.tool kdiff3
+git config --add mergetool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
+git config --add mergetool.kdiff3.trustExitCode false
+git config --add diff.guitool kdiff3
+git config --add difftool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
+git config --add difftool.kdiff3.trustExitCode false
 ```
 
 p4merge window
