@@ -5,7 +5,7 @@
 # 설치
 vscode : https://code.visualstudio.com/ (강사가 요청하는 경우 설치해주세요)
 
-# 수업 내용 미리보기
+# 수업 내용 미리보기 (sound of coding)
 https://www.youtube.com/watch?v=rRneN-WXm8g&list=PLuHgQVnccGMBEtd7U5G6u63B_FR_UaetA&index=7
 
 # 혼자 공부하는 방법
