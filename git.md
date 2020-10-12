@@ -78,6 +78,9 @@ $ git config --global user.email johndoe@example.com
 - 지식지도 : https://seomal.org
 - gerrit : https://www.youtube.com/watch?v=Jv3ggQw7Eio
 
+# cheatsheet
+https://www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
+
 # git 기본 에디터를 vscode로 변경
 git config --global core.editor "code --wait"
 
