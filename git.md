@@ -117,6 +117,7 @@ git config --global core.editor "nano"
 ```for i in {a..f} ; do echo $i > foo.txt; git add foo.txt; git commit -m "$i"; done;```
 
 ## rebase 충돌 실험
+https://www.icloud.com/keynote/0L29YPsBkbTRSfiPWtT1rl6fg#keynote_2
 ### 충돌 나는 경우
 #### 실험실
 ```
