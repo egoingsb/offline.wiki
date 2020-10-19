@@ -1,4 +1,10 @@
 # S3
+
+## 개념 
+- https://4.bp.blogspot.com/-ZhQYKf2ZjRA/WOcKP0GEoAI/AAAAAAAABpI/wfTtsdubGlU-sXvezTAR-Fof0i7wXKI9gCLcB/s1600/20170406CloudModels.png
+- https://qph.fs.quoracdn.net/main-qimg-f52c3833504e879de23bc9ebcc7344e5.webp
+
+## 실습절차 
 1. 버킷을 생성한다. 
 1. 버킷으로 파일을 업로드 한다. 
 1. 파일을 다운로드 한다. 
