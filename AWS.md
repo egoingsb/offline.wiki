@@ -51,3 +51,37 @@
   - ex : https://tools.keycdn.com/performance 
   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
 - 가격 정책을 확인한다. 
+
+#middle ware
+backend, middle, php, application server의 개념을 이해한다. 
+```php
+<html>
+    <body>
+        <h1><a href="/index.php">CLOUD</a></h1>
+        <ul>
+            <li><a href="index.php?id=S3">S3</a></li>
+            <li><a href="index.php?id=EC2">EC2</a></li>
+            <li><a href="index.php?id=CF">CF</a></li>
+        </ul>
+        <?php
+        if(empty($_GET['id'])){
+        ?>
+            Hello is ..
+        <?php
+        } else if($_GET['id'] === 'S3'){
+        ?>
+            S3 is ...
+        <?php
+        } else if($_GET['id'] === 'EC2'){
+        ?>
+            EC2 is ...
+        <?php
+        } else if($_GET['id'] === 'CF'){
+        ?>    
+            CF is ..
+        <?php
+        } 
+        ?>
+    </body>
+</html>
+```
