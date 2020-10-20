@@ -52,7 +52,7 @@
   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
 - 가격 정책을 확인한다. 
 
-# PHP
+# Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다. 
 ```php
 <html>
@@ -85,3 +85,15 @@ backend, middle, php, application server의 개념을 이해한다.
     </body>
 </html>
 ```
+
+Database - MySQL
+1. RDS 인스턴스 생성 
+  - 제품 : MySQL
+  - 모드 : 프로덕션
+  - 마스터 사용자 이름과 마스터 암호 입력 - admin, qwertyuiop 권장 (절대로 실제 서비스에 이런 아이디/비밀번호를 이용하면 안됩니다)
+  - DB 인스턴스 크기 : 버스터블 클래스 - micro
+  - 스토리지 : 마그네틱
+  - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
+1. 접속
+  - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록
+
