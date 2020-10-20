@@ -5,6 +5,9 @@
 1. git을 설치합니다. https://git-scm.com/
 1. vscode( https://code.visualstudio.com/ )를 설치합니다. portable 버전은 설치하지 마세요.
 
+# 혼자 학습하기 
+https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다. 
+
 # WEB 수업
 [[WEB]]
 ```html
