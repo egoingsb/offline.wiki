@@ -102,9 +102,11 @@ Database - MySQL
 1. 테이블 생성 
    - ```CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
 1. 데이터 입력 
-   - ```INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
+```sql
+INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
 INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
-INSERT INTO topic VALUES(3, 'CF', 'CF is ..');```
+INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
+```
 1. index.php
 ```php
 <?php
