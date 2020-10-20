@@ -1,3 +1,10 @@
+# 준비작업
+1. aws에 회원가입합니다. 
+1. git을 설치합니다. https://git-scm.com/
+1. vscode(https://code.visualstudio.com/)를 설치합니다. portable 버전은 설치하지 마세요.
+
+# [[WEB]]
+
 # IaaS, PaaS, SaaS
 - https://4.bp.blogspot.com/-ZhQYKf2ZjRA/WOcKP0GEoAI/AAAAAAAABpI/wfTtsdubGlU-sXvezTAR-Fof0i7wXKI9gCLcB/s1600/20170406CloudModels.png
 - https://qph.fs.quoracdn.net/main-qimg-f52c3833504e879de23bc9ebcc7344e5.webp
@@ -12,3 +19,13 @@
 1. 클래스별 요금 체계 : https://docs.google.com/spreadsheets/d/114szGETmz8zKz0gPPaHBPmx5n0CO5fMzcNbmO0zOc4k/edit?usp=sharing
 1. 가용성과 내구성
 1. S3의 클래스 변경
+
+# EC2
+1. CLI 학습 - https://opentutorials.org/module/3747
+1. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
+1. EC2 instance connect로 접속한다. 
+1. SSH 로 접속 - 윈도우 유저의 경우 git(https://git-scm.com/)을 설치하고 git-bash를 이용한다. 접속명령 : ssh -i keypair ubuntu@ip 
+1. 웹서버를 설치한다. - sudo apt install apache2
+1. 웹서버의 홈디렉토리를 확인한다. 
+1. 홈디렉토리로 업로드 한다. 
+1. Security Group을 설정한다. - http, https
