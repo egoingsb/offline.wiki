@@ -5,6 +5,19 @@
 
 # WEB 수업
 [[WEB]]
+```html
+<html>
+    <body>
+        <h1><a href="index.html">CLOUD</a></h1>
+        <ul>
+            <li><a href="s3.html">S3</a></li>
+            <li><a href="ec2.html">EC2</a></li>
+            <li><a href="cf.html">CF</a></li>
+        </ul>
+        Welcome Cloud
+    </body>
+</html>
+```
 
 # IaaS, PaaS, SaaS
 - https://4.bp.blogspot.com/-ZhQYKf2ZjRA/WOcKP0GEoAI/AAAAAAAABpI/wfTtsdubGlU-sXvezTAR-Fof0i7wXKI9gCLcB/s1600/20170406CloudModels.png
