@@ -52,7 +52,7 @@
   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
 - 가격 정책을 확인한다. 
 
-#middle ware
+# PHP
 backend, middle, php, application server의 개념을 이해한다. 
 ```php
 <html>
