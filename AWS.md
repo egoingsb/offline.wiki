@@ -11,6 +11,8 @@
 - https://qph.fs.quoracdn.net/main-qimg-f52c3833504e879de23bc9ebcc7344e5.webp
 
 # S3
+- PaaS에 대한 이해
+- 클라우드의 편의성에 대한 공감
 1. 버킷을 생성한다. 
 1. 버킷으로 파일을 업로드 한다. 
 1. 파일을 다운로드 한다. 
@@ -22,12 +24,30 @@
 1. S3의 클래스 변경
 
 # EC2
+- IaaS에 대한 이해
+- 컴퓨터를 임대하는 개념에 대한 이해
 1. CLI 학습 - https://opentutorials.org/module/3747
 1. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
 1. EC2 instance connect로 접속한다. 
 1. SSH 로 접속 - 윈도우 유저의 경우 git(https://git-scm.com/)을 설치하고 git-bash를 이용한다. 접속명령 : ssh -i keypair ubuntu@ip 
 1. index.html을 홈 디렉토리에 복사한다. 
-1. 웹서버를 설치한다. - npm install --global local-web-server => ws 
+1. 웹서버를 설치 및 실행한다. - php -S 0.0.0.0:80 이 동작하지 않는다면 sudo apt install php로 설치
 1. 웹서버에 접속해본다. => 접속이 안된다. 
-1. Security Group을 설정한다. - http, https
+1. Security Group을 설정한다. => http, https의 인바운드를 80번 포트로 변경한다. 
 1. 웹서버에 접속한다. => 접속이 된다. 
+1. EC2의 가격 정책을 확인한다. 
+
+# C9
+코딩하고 관리하기에 용이한 환경을 위한 설정
+- Create a new EC2 instance for environment => t3.nano => Ubuntu Server
+- C9의 가격 정책을 확인한다.  
+
+# Cloud9
+[[https://github.com/egoingsb/offline/blob/master/cloudfront.png?raw=true]]
+- Distribution 생성
+  - Origin : 도메인 지정 
+  - Cache and origin request settings => Create a new policy => Minimum TTL => 300 
+- http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
+  - ex : https://tools.keycdn.com/performance 
+  - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
+- 가격 정책을 확인한다. 
