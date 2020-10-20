@@ -55,7 +55,7 @@
 - Create a new EC2 instance for environment => t3.nano => Ubuntu Server
 - C9의 가격 정책을 확인한다.  
 
-# Cloud9
+# CloudFront
 [[https://github.com/egoingsb/offline/blob/master/cloudfront.png?raw=true]]
 - Distribution 생성
   - Origin : 도메인 지정 
