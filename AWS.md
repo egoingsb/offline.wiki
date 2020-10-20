@@ -108,7 +108,7 @@ INSERT INTO topic VALUES(3, 'CF', 'CF is ..');```
 1. index.php
 ```php
 <?php
-$conn = mysqli_connect('database-1.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
+$conn = mysqli_connect('database-1.cdbrt00yi2paz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
 $sql = 'SELECT * FROM topic';
 ?>
 <html>
