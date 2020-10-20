@@ -3,7 +3,8 @@
 1. git을 설치합니다. https://git-scm.com/
 1. vscode(https://code.visualstudio.com/)를 설치합니다. portable 버전은 설치하지 마세요.
 
-# [[WEB]]
+# WEB 수업
+[[WEB]]
 
 # IaaS, PaaS, SaaS
 - https://4.bp.blogspot.com/-ZhQYKf2ZjRA/WOcKP0GEoAI/AAAAAAAABpI/wfTtsdubGlU-sXvezTAR-Fof0i7wXKI9gCLcB/s1600/20170406CloudModels.png
@@ -26,6 +27,10 @@
 1. EC2 instance connect로 접속한다. 
 1. SSH 로 접속 - 윈도우 유저의 경우 git(https://git-scm.com/)을 설치하고 git-bash를 이용한다. 접속명령 : ssh -i keypair ubuntu@ip 
 1. 웹서버를 설치한다. - sudo apt install apache2
-1. 웹서버의 홈디렉토리를 확인한다. 
-1. 홈디렉토리로 업로드 한다. 
+1. 웹서버의 홈디렉토리를 확인한다. - cd /var/www/html
+1. 웹페이지에 접속해본다. 
+1. index.html 파일을 삭제 후에 다시 접속해서 이 파일이 서비스 되고 있는 파일인지 확인한다. 
+1. sudo rm index.html
+1. 홈디렉토리로 업로드 한다. nano, scp, vsc remote development와 같은 기술을 활용한다. 
 1. Security Group을 설정한다. - http, https
+1. 웹서버에 접속한다. 
