@@ -50,6 +50,7 @@
 1. 웹서버에 접속한다. => 접속이 된다. 
 1. EC2의 가격 정책을 확인한다. 
 
+
 # C9
 코딩하고 관리하기에 용이한 환경을 위한 설정
 - Create a new EC2 instance for environment => t3.nano => Ubuntu Server
@@ -63,7 +64,7 @@
 - http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
   - ex : https://tools.keycdn.com/performance 
   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
-- 가격 정책을 확인한다. 
+- 가격 정책을 확인한다. (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/images/Charges.png)
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다. 
