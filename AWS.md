@@ -1,3 +1,5 @@
+# https://bit.ly/_AWS_ 을 브라우저에 입력해서 이곳으로 올 수 있어요. 
+
 # 준비작업
 1. aws에 회원가입합니다. 
 1. git을 설치합니다. https://git-scm.com/
