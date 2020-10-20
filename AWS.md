@@ -100,5 +100,44 @@ Database - MySQL
 1. 데이터베이스 생성 
    - CREATE DATABASE mydb;
 1. 테이블 생성 
-   - ```SQL CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
-
+   - ```CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
+1. 데이터 입력 
+   - ```INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
+INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
+INSERT INTO topic VALUES(3, 'CF', 'CF is ..');```
+1. index.php
+```php
+<?php
+$conn = mysqli_connect('database-1.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
+$sql = 'SELECT * FROM topic';
+?>
+<html>
+    <body>
+        <h1><a href="/index.php">CLOUD</a></h1>
+        <ul>
+            <?php
+            $query = mysqli_query($conn, $sql);
+            while($row = mysqli_fetch_array($query)){
+            ?>
+                <li><a href="index.php?id=<?php echo $row['id'];?>"><?php echo $row['title'];?></a></li>
+            <?php
+            }
+            ?>
+        </ul>
+        <?php
+        if(empty($_GET['id'])){
+        ?>
+            Hello is ..
+        <?php
+        } else {
+            $query = mysqli_query($conn, "SELECT * FROM topic WHERE id = ".$_GET['id']);
+            $result = mysqli_fetch_array($query);
+        ?> 
+            <h1><?php echo $result['title'];?></h1>
+            <?php echo $result['description']; ?>
+        <?php
+        } 
+        ?>
+    </body>
+</html>
+```
