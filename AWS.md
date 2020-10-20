@@ -95,5 +95,10 @@ Database - MySQL
    - 스토리지 : 마그네틱
    - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
 1. 접속
-  - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록
+   - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록
+   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com
+1. 데이터베이스 생성 
+   - CREATE DATABASE mydb;
+1. 테이블 생성 
+   - ```SQL CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
 
