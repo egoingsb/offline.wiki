@@ -3,7 +3,7 @@
 # 준비작업
 1. aws에 회원가입합니다. 
 1. git을 설치합니다. https://git-scm.com/
-1. vscode(https://code.visualstudio.com/)를 설치합니다. portable 버전은 설치하지 마세요.
+1. vscode( https://code.visualstudio.com/ )를 설치합니다. portable 버전은 설치하지 마세요.
 
 # WEB 수업
 [[WEB]]
