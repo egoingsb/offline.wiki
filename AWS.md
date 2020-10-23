@@ -79,6 +79,7 @@ https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다.
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다. 
+1. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
 ```php
 <html>
     <body>
@@ -175,19 +176,28 @@ $sql = 'SELECT * FROM topic';
 </html>
 ```
 
+# Scale up 
+1. EC2 인스턴스를 이미지를 만든다. 
+1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는데 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
+
 # Elastic Load Balancer
-1. ELB 생성 
+1. Scale up VS Scale out의 비교
+
+## 단순한 분산 컴퓨팅
+1. 타겟그룹을 생성한다. 
+   1. 타겟 그룹은 ELB에 장착될 인스턴스들을 지정한다. ~~~~
+   2. 그룹의 이름을 지정한다. 
+2. Launch configuration을 생성한다. - 자동으로 만들어지는 인스턴스의 성능을 설정하는 기능이다. 
+    - 인스턴스 유형은 nano를 사용한다. 
+    - 보안그룹은 특별한 설정을 하지 않는다. 
+    - 키페어를 선택한다. 
+3. Auto Scaling Group을 생성한다. 
+    - 시작 템플릿으로 되어 있다면 시작구성(launch configuration)으로 전환해서 위에서 만든 Launch configuration을 지정한다. 
+    - 서브넷은 모두 선택한다. 
+    - 원하는 용량은 1, 최소 용량은 1, 최대 용량은 2로 한다. 
+    - 조정정책 => 대상 추적 조정 정책 : 지표유형 평균 CPU 사용률, 대상값 50
+
+   1. 
   - 가용영역을 두개 이상 지정한다. 
   - target group를 지정한다. target group은 ELB와 연결될 인스턴스들을 지정한다. 이 때 인스턴스들의 port 번호, health check 방법 등을 지정한다. 
   - 인스턴스를 지정하지 않는다. => 인스턴스가 없기 때문에 접속이 안된다. 
-1. Auto Scaling을 지정한다. - 자동으로 인스턴스를 생성하고 붙이는 작업을 처리해주는 기능이다. 
-  1. Launch configuration을 생성한다. - 자동으로 만들어지는 인스턴스의 성능을 설정하는 기능이다. 
-    - 인스턴스 유형은 nano를 사용한다. 
-    - 보안그룹은 특별한 설정을 하지 않는다. 
-  1. Auto Scaling Group을 생성한다. 
-    - 시작 템플릿으로 되어 있다면 시작구성으로 전환해서 위에서 만든 Launch configuration을 지정한다. 
-    - VPC는 인스턴스와 동일한 VPC를 지정한다.  
-    - 서브넷은 ELB를 생성할 때 지정한 가용성 존의 서브넷과 같은 곳을 선택한다. 
-    - 로드 밸런싱의 대상 그룹으로 위에서 생성한 ELB에 연결한 target group을 지정한다. 
-    - 원하는 용량은 1, 최소 용량은 1, 최대 용량은 2로 한다. 
-    - 조정정책 => 대상 추적 조정 정책 : 지표유형 평균 CPU 사용률, 대상값 50
