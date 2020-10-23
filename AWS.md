@@ -44,22 +44,18 @@ https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다.
 # EC2
 - IaaS에 대한 이해
 - 컴퓨터를 임대하는 개념에 대한 이해
+
 1. CLI 학습 - https://opentutorials.org/module/3747
-1. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
-1. EC2 instance connect로 접속한다. 
-1. SSH 로 접속 - 윈도우 유저의 경우 git(https://git-scm.com/)을 설치하고 git-bash를 이용한다. 접속명령 : ssh -i keypair ubuntu@ip 
-1. index.html을 홈 디렉토리에 복사한다. 
-1. 웹서버를 설치 및 실행한다. - php -S 0.0.0.0:80 이 동작하지 않는다면 sudo apt install php로 설치
-1. 웹서버에 접속해본다. => 접속이 안된다. 
-1. Security Group을 설정한다. => http, https의 인바운드를 80번 포트로 변경한다. 
-1. 웹서버에 접속한다. => 접속이 된다. 
-1. EC2의 가격 정책을 확인한다. 
-
-
-# C9
-코딩하고 관리하기에 용이한 환경을 위한 설정
-- Create a new EC2 instance for environment => t3.nano => Ubuntu Server
-- C9의 가격 정책을 확인한다.  
+2. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
+3. EC2 instance connect로 접속한다. 
+4. sudo apt update; sudo apt install apache2 : Apache2 설치 
+5. cd /var/www/html : 웹페이지가 위치하는 폴더로 이동한다. 
+6. 웹사이트에 접속해본다. => 접속이 안된다. 
+7. Security Group을 설정한다. => http, https의 인바운드를 80번 포트로 변경한다. 
+8. 웹서버에 접속한다. => 접속이 된다. 
+9. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
+10. sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
+11. EC2의 가격 정책을 확인한다. 
 
 # CloudFront
 [[https://github.com/egoingsb/offline/blob/master/cloudfront.png?raw=true]]
@@ -70,6 +66,16 @@ https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다.
   - ex : https://tools.keycdn.com/performance 
   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
 - 가격 정책을 확인한다. (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/images/Charges.png)
+
+# Visual Studio Code Remote Development
+1. sudo chmod 400 key.pem : 윈도우 외의 경우 key.pem 파일의 권한을 400으로 한다. 
+1. remote development 확장 기능을 설치한다. https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack 
+1. 왼쪽 하단의 >< 를 클릭한다. 
+2. Remote-SSH : Connect Current Window to Host... 를 선택한다. 
+3. + Add New SSH Host ... 를 선택한다. 
+4. /Users/username/.ssh/config 파일을 선택한다. 
+5. ssh -i key.pem ubuntu@ip -A 입력 후 엔터 
+6. /User/username/.ssh/config 파일에 저장
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다. 
@@ -105,7 +111,7 @@ backend, middle, php, application server의 개념을 이해한다.
 </html>
 ```
 
-Database - MySQL
+RDS - Database - MySQL
 1. RDS 인스턴스 생성 
    - 제품 : MySQL
    - 모드 : 프로덕션
@@ -114,6 +120,7 @@ Database - MySQL
    - 스토리지 : 마그네틱
    - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
 1. 접속
+   - apt install mysql-client : mysql client 설치 
    - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록
    - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com
 1. 데이터베이스 생성 
@@ -125,6 +132,11 @@ Database - MySQL
 INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
 INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
 INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
+
+
+# PHP & MySQL 
+1. sudo apt install php-mysql : php & mysql 연동
+1. sudo service apache2 restart : apache2 재시작 
 ```
 1. index.php
 ```php
