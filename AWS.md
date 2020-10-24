@@ -235,7 +235,7 @@ $sql = 'SELECT * FROM topic';
 자동으로 인스턴스의 숫자가 변경되도록 하는 기능
 1. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. 
 ```php
-<?php│
+<?php
 $time = microtime(true);
 password_hash('Hello',CRYPT_BLOWFISH,array("cost"=>14));
 echo microtime(true) - $time;
