@@ -77,9 +77,28 @@ https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다.
 5. ssh -i key.pem ubuntu@ip -A 입력 후 엔터 
 6. /User/username/.ssh/config 파일에 저장
 
+# SSH 연결
+```ssh -i key.pem ubuntu@ip```
+
+# SCP 전송
+```scp -i key.pem * ubuntu@ip```
+
+# VI
+1. ESC => 명령어 모드 
+   1. x => 한글자 cut
+   2. dd => 한줄 cut
+   3. u => undo
+   5. :w => 저장
+   6. :q => 종료
+   7. :wq => 저장 & 종료 
+2. i : 입력 모드
+
 # Middleware - PHP
-backend, middle, php, application server의 개념을 이해한다. 
-1. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
+backend, middle, php, application server의 개념을 이해한다.
+1. sudo apt update && sudo apt install php  
+2. remote > sudo chmod -R 777 /var/www/html # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
+3. local > scp -i key.pem * ubuntu@ip:/var/www/html index.php  # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
+4. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
 ```php
 <html>
     <body>
@@ -91,21 +110,13 @@ backend, middle, php, application server의 개념을 이해한다.
         </ul>
         <?php
         if(empty($_GET['id'])){
-        ?>
-            Hello is ..
-        <?php
+            print('Hello Cloud');
         } else if($_GET['id'] === 'S3'){
-        ?>
-            S3 is ...
-        <?php
+            print('S3 is ...');
         } else if($_GET['id'] === 'EC2'){
-        ?>
-            EC2 is ...
-        <?php
+            print('EC2 is ...');
         } else if($_GET['id'] === 'CF'){
-        ?>    
-            CF is ..
-        <?php
+            print('CloudFront is ..');
         } 
         ?>
     </body>
@@ -122,10 +133,14 @@ RDS - Database - MySQL
    - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
 1. 접속
    - apt install mysql-client : mysql client 설치 
-   - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록
-   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com
+   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 안됨
+   - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록 
+     - 예: MySQL/Aurora, port : 3306, source : sg-051d8bcb0def21458
+   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 됨 
 1. 데이터베이스 생성 
-   - CREATE DATABASE mydb;
+   - ```CREATE DATABASE mydb;```
+ - 데이터베이스 선택
+   - ```use mydb;```
 1. 테이블 생성 
    - ```CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
 1. 데이터 입력 
@@ -133,7 +148,7 @@ RDS - Database - MySQL
 INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
 INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
 INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
-
+```
 
 # PHP & MySQL 
 1. sudo apt install php-mysql : php & mysql 연동
@@ -180,43 +195,54 @@ $sql = 'SELECT * FROM topic';
 ```
 
 # Scale up 
-1. EC2 인스턴스를 이미지를 만든다. 
-1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는데 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
+1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는 문제는 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
+2. EC2 인스턴스를 이미지로 만든다. # 이미지가 생성될 때 접속이 잠시 끊길 수 있다. 
+3. 보안 그룹이 RDS에 연결될 수 있도록 조치한다. 이전 인스턴스의 보안 그룹을 재사용하는 것이 바람직하다. 
 
 # Elastic Load Balancer
 1. Scale up VS Scale out의 비교
 
 ## 단순한 분산 컴퓨팅
 1. EC2
-    1. AMI 이미지를 이용해서 인스턴스 두개를 만든다.
-    1. 웹페이지의 내용을 구분할 수 있도록 하나는 1, 하나는 2가 웹으로 출력되도록 한다. 
+    1. AMI 이미지를 이용해서 인스턴스 두개를 만든다. RDS에 접속이 가능한 보안그룹을 선택하거나 설정한다. 
+    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. 예) <?php print($_SERVER['SERVER_ADDR']); ?>
 1. Target group
-    1. 타겟그룹을 생성한다. 
     1. 타겟 그룹은 ELB에 장착될 인스턴스들을 지정한다. 
-    1. 그룹의 이름을 지정한다. 
-    1. 인스턴스 2개를 타켓으로 지정한다. 
+    2. 타겟그룹을 생성한다. 
+    4. 그룹의 이름을 지정한다. 
+    5. 인스턴스 2개를 타켓으로 지정한다. 
 2. Elastic Load Balancer
-    1. ELB 생성버튼을 누른다. 
-    1. Application Load Balancer를 선택한다. 
-    1. ELB의 이름을 지정한다. 
-    1. Listener의 포트를 81로 지정한다. : 80번 포트를 여러 요소에서 쓰고 있으므로 차이를 비교 할 수 있게 일부러 80번 포트를 쓰지 않았다.
-    1. VPC는 기본, 기용 영역은 모든 곳을 지정한다. 
-    1. 새로운 보안 그룹을 생성한다. 이떄 81번 포트가 개방되어 있는지 확인한다. 
-    1. 라우팅 단계에서 대상 그룹을 기존 대상 그룹으로 지정한다. 
-    1. 타겟그룹을 지정한다. 이 때 포트가 80인 것에 주목한다. 여기서 80은 origin 쪽의 인바운드 포트의 번호이다. 
-    1. ELB가 생성되었는지 상태를 확인한 후에 접속해본다. 이 때 81번 포트로 접속해야 한다. 예: http://hana-elb-578601292.ap-northeast-2.elb.amazonaws.com:81/
+    1. ELB를 생성한다. 
+    2. Application Load Balancer를 선택한다. 
+    3. ELB의 이름을 지정한다. 
+    4. Listener의 포트를 81로 지정한다. : 80번 포트를 여러 요소에서 쓰고 있으므로 차이를 비교 할 수 있게 일부러 80번 포트를 쓰지 않았다.
+    5. VPC는 기본, 가용 영역은 모든 곳을 지정한다. 
+    6. 새로운 보안 그룹을 생성한다. 이떄 81번 포트가 개방되어 있는지 확인한다. 
+    7. 라우팅 단계에서 대상 그룹을 기존 대상 그룹으로 지정하고, 이전 단계의 타겟그룹을 선택한다. 이 때 포트가 80인 것에 주목한다. 여기서 80은 origin 쪽의 인바운드 포트의 번호이다. 
+    9. ELB가 생성되었는지 상태를 확인한 후에 접속해본다. 이 때 81번 포트로 접속해야 한다. 예: http://hana-elb-578601292.ap-northeast-2.elb.amazonaws.com:81/
+    10. 접속 할 때마다 인스턴스가 변경되는 것을 확인한다. 
 
 ## Blue/Green Deploy
 1. 타겟그룹
     1. 타겟그룹을 두개 만든다. 그룹 이름은 TG1, TG2
     1. 각 타겟그룹별로 인스턴스를 하나씩 배정한다. 
 1. ELB
-    1. ELB를 생성한다. 
-    1. 리스터에 2개의 타겟 그룹을 붙인다. 이때 가중치를 50%씩 부여한다. 
+    1. ELB를 생성하거나 재활용한다. 
+    1. 리스터에 2개의 타겟 그룹을 붙인다. 리스너의 포트는 ELB의 포트와 동일하게 해야 한다. 이전 예제에서는 81번이다. 타겟그룹들의 가중치를 50%씩 부여한다. 
     1. 가중치를 조절하면서 서비스되는 애플리케이션을 전환한다. 
 
 ## AutoScaling
 자동으로 인스턴스의 숫자가 변경되도록 하는 기능
+1. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. 
+```php
+<?php│
+$time = microtime(true);
+password_hash('Hello',CRYPT_BLOWFISH,array("cost"=>14));
+echo microtime(true) - $time;
+?>
+```
+1. Target group 생성 : AutoScaling으로 만들어진 인스턴스가 자동으로 등록된다. 
+1. ELB 생성 후 전단계의 타겟그룹을 리스터로 연결
 1. Launch Configuration
     1. 시작구성 생성 
     1. 이름, AMI, 인스턴스유형 지정
@@ -228,16 +254,5 @@ $sql = 'SELECT * FROM topic';
     1. Configure advanced optionsInfo
         1. Health check type - ELB도 체크 : EC2는 인스턴스의 건강 상태를 인스턴스 자체적으로 체크하는 것이고, ELB는 ELB에서 request를 해서 정상적으로 리턴하지 않으면 건강하지 않은 것으로 간주하는 설정
     1. 원하는 용량 1, 최소 용량 1, 최대 용량 2로 지정
-    1. 대상 조정 정책 : 평균 CPU 사용률 50% 
-
-2. Launch configuration을 생성한다. - 자동으로 만들어지는 인스턴스의 성능을 설정하는 기능이다. 
-    - 인스턴스 유형은 nano를 사용한다. 
-    - 보안그룹은 특별한 설정을 하지 않는다. 
-    - 키페어를 선택한다. 
-3. Auto Scaling Group을 생성한다. 
-    - 시작 템플릿으로 되어 있다면 시작구성(launch configuration)으로 전환해서 위에서 만든 Launch configuration을 지정한다. 
-    - 서브넷은 모두 선택한다. 
-    - 원하는 용량은 1, 최소 용량은 1, 최대 용량은 2로 한다. 
-    - 조정정책 => 대상 추적 조정 정책 : 지표유형 평균 CPU 사용률, 대상값 50
-    - 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
-
+    1. 대상 조정 정책 : 평균 CPU 사용률 30% 
+    1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
