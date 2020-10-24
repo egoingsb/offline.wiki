@@ -8,6 +8,9 @@
 # 혼자 학습하기 
 https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다. 
 
+# 예제 파일
+https://github.com/egoingsb/offline/tree/master/AWS
+
 # WEB 수업
 [[WEB]]
 ```html
@@ -99,29 +102,7 @@ backend, middle, php, application server의 개념을 이해한다.
 2. remote > sudo chmod -R 777 /var/www/html # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
 3. local > scp -i key.pem * ubuntu@ip:/var/www/html index.php  # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
 4. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
-```php
-<html>
-    <body>
-        <h1><a href="/index.php">CLOUD</a></h1>
-        <ul>
-            <li><a href="index.php?id=S3">S3</a></li>
-            <li><a href="index.php?id=EC2">EC2</a></li>
-            <li><a href="index.php?id=CF">CF</a></li>
-        </ul>
-        <?php
-        if(empty($_GET['id'])){
-            print('Hello Cloud');
-        } else if($_GET['id'] === 'S3'){
-            print('S3 is ...');
-        } else if($_GET['id'] === 'EC2'){
-            print('EC2 is ...');
-        } else if($_GET['id'] === 'CF'){
-            print('CloudFront is ..');
-        } 
-        ?>
-    </body>
-</html>
-```
+https://github.com/egoingsb/offline/blob/master/AWS/simple.php
 
 RDS - Database - MySQL
 1. RDS 인스턴스 생성 
@@ -155,44 +136,7 @@ INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
 1. sudo service apache2 restart : apache2 재시작 
 ```
 1. index.php
-```php
-<?php
-$conn = mysqli_connect('database-1.cdbrt00yi2paz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
-$sql = 'SELECT * FROM topic';
-?>
-<html>
-    <body>
-        <h1><a href="/index.php">CLOUD</a></h1>
-        <ul>
-            <?php
-            $query = mysqli_query($conn, $sql);
-            while($row = mysqli_fetch_array($query)){
-            ?>
-                <li><a href="index.php?id=<?php echo $row['id'];?>"><?php echo $row['title'];?></a></li>
-            <?php
-            }
-            ?>
-        </ul>
-        <?php
-        if(empty($_GET['id'])){
-        ?>
-            Hello is ..
-        <?php
-        } else {
-            $query = mysqli_query($conn, "SELECT * FROM topic WHERE id = ".$_GET['id']);
-            $result = mysqli_fetch_array($query);
-        ?> 
-            <h1><?php echo $result['title'];?></h1>
-            <?php echo $result['description']; ?>
-        <?php
-        } 
-        ?>
-        <?php
-            print($_SERVER['SERVER_ADDR']);
-        ?>
-    </body>
-</html>
-```
+https://github.com/egoingsb/offline/blob/master/AWS/database.php
 
 # Scale up 
 1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는 문제는 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
@@ -233,14 +177,17 @@ $sql = 'SELECT * FROM topic';
 
 ## AutoScaling
 자동으로 인스턴스의 숫자가 변경되도록 하는 기능
-1. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. 
-```php
-<?php
-$time = microtime(true);
-password_hash('Hello',CRYPT_BLOWFISH,array("cost"=>14));
-echo microtime(true) - $time;
-?>
-```
+
+### php 코드
+CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. 
+https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
+
+### jMeter
+1. jMeter 다운로드 후 실행 : https://github.com/egoingsb/offline/blob/master/AWS/jmeter-5.3.zip
+1. Thread Group > Http Request > Summary Report 추가
+1. Thread Group : Number of thread 1, Loop Count 100
+
+### AutoScaling 절차
 1. Target group 생성 : AutoScaling으로 만들어진 인스턴스가 자동으로 등록된다. 
 1. ELB 생성 후 전단계의 타겟그룹을 리스터로 연결
 1. Launch Configuration
@@ -255,4 +202,6 @@ echo microtime(true) - $time;
         1. Health check type - ELB도 체크 : EC2는 인스턴스의 건강 상태를 인스턴스 자체적으로 체크하는 것이고, ELB는 ELB에서 request를 해서 정상적으로 리턴하지 않으면 건강하지 않은 것으로 간주하는 설정
     1. 원하는 용량 1, 최소 용량 1, 최대 용량 2로 지정
     1. 대상 조정 정책 : 평균 CPU 사용률 30% 
+    1. ELB설정에서 타겟그룹지정
     1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
+    
