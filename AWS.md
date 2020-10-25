@@ -198,10 +198,10 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
     1. AutoScaling 생성
     1. 시작구성으로 전환, 앞에서 생성한 시작구성 지정
     1. 모든 서브넷 선택
+    1. ELB설정에서 타겟그룹지정
     1. Configure advanced optionsInfo
         1. Health check type - ELB도 체크 : EC2는 인스턴스의 건강 상태를 인스턴스 자체적으로 체크하는 것이고, ELB는 ELB에서 request를 해서 정상적으로 리턴하지 않으면 건강하지 않은 것으로 간주하는 설정
     1. 원하는 용량 1, 최소 용량 1, 최대 용량 2로 지정
     1. 대상 조정 정책 : 평균 CPU 사용률 30% 
-    1. ELB설정에서 타겟그룹지정
     1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
-    
+1. ELB 에 /loadtest.php로 접속해서 로드 테스트를 진행한다.     
