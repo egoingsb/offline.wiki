@@ -134,7 +134,7 @@ INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
 # PHP & MySQL 
 1. sudo apt install php-mysql : php & mysql 연동
 1. sudo service apache2 restart : apache2 재시작 
-```
+
 1. index.php
 https://github.com/egoingsb/offline/blob/master/AWS/database.php
 
