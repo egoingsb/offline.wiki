@@ -13,6 +13,7 @@ https://github.com/egoingsb/offline/tree/master/AWS
 
 # WEB 수업
 [[WEB]]
+index.html
 ```html
 <html>
     <body>
@@ -22,6 +23,34 @@ https://github.com/egoingsb/offline/tree/master/AWS
             <li><a href="ec2.html">EC2</a></li>
         </ul>
         Welcome Cloud
+    </body>
+</html>
+```
+s3.html
+```html
+<html>
+    <body>
+        <h1><a href="index.html">cloud</a></h1>
+        <ul>
+            <li><a href="s3.html">s3</a></li>
+            <li><a href="ec2.html">ec2</a></li>            
+        </ul>
+        <h2>S3</h2>
+        S3 is simple storage service.
+    </body>
+</html>
+```
+ec2.html
+```html
+<html>
+    <body>
+        <h1><a href="index.html">cloud</a></h1>
+        <ul>
+            <li><a href="s3.html">s3</a></li>
+            <li><a href="ec2.html">ec2</a></li>            
+        </ul>
+        <h2>EC2</h2>
+        EC2 is Elastic Compute Cloud.
     </body>
 </html>
 ```
