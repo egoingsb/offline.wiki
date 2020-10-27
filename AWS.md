@@ -129,10 +129,11 @@ ec2.html
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다.
 1. sudo apt update && sudo apt install php  
-2. remote > sudo chmod -R 777 /var/www/html # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
-3. local > scp -i key.pem * ubuntu@ip:/var/www/html index.php  # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
-4. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
-https://github.com/egoingsb/offline/blob/master/AWS/simple.php
+2. remote : sudo chmod -R 777 /var/www/html # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
+3. https://github.com/egoingsb/offline/blob/master/AWS/simple.php 를 만든다. 
+4. local : scp -i key.pem * ubuntu@ip:/var/www/html # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
+5. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
+
 
 RDS - Database - MySQL
 1. RDS 인스턴스 생성 
