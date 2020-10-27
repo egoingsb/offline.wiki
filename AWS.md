@@ -20,7 +20,6 @@ https://github.com/egoingsb/offline/tree/master/AWS
         <ul>
             <li><a href="s3.html">S3</a></li>
             <li><a href="ec2.html">EC2</a></li>
-            <li><a href="cf.html">CF</a></li>
         </ul>
         Welcome Cloud
     </body>
