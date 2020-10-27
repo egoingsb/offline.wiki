@@ -151,7 +151,7 @@ backend, middle, php, application server의 개념을 이해한다.
    - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 됨 
 1. 데이터베이스 생성 
    - ```CREATE DATABASE mydb;```
- - 데이터베이스 선택
+1. 데이터베이스 선택
    - ```use mydb;```
 1. 테이블 생성 
    - ```CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
