@@ -135,7 +135,7 @@ backend, middle, php, application server의 개념을 이해한다.
 5. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
 
 
-RDS - Database - MySQL
+# RDS - Database - MySQL
 1. RDS 인스턴스 생성 
    - 제품 : MySQL
    - 모드 : 프로덕션
