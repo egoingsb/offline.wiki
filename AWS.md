@@ -84,7 +84,7 @@ ec2.html
 4. sudo apt update; sudo apt install apache2 : Apache2 설치 
 5. cd /var/www/html : 웹페이지가 위치하는 폴더로 이동한다. 
 6. 웹사이트에 접속해본다. => 접속이 안된다. 
-7. Security Group을 설정한다. => http, https의 인바운드를 80번 포트로 변경한다. 
+7. Security Group을 설정한다. => http 인바운드를 80번 포트로 변경한다. 
 8. 웹서버에 접속한다. => 접속이 된다. 
 9. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
 10. sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
