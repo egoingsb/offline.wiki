@@ -236,3 +236,26 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
     1. 대상 조정 정책 : 평균 CPU 사용률 30% 
     1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
 1. ELB 에 /loadtest.php로 접속해서 로드 테스트를 진행한다.     
+
+# Elastic Beanstalk (EB)
+웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
+
+- 런타임 : Java, .NET, PHP, Node.js, Python, Ruby, Go, Docker
+- 서버 : Apache, Nginx, Passenger, IIS
+- 기능 : 용량 프로비저닝, 로드 밸런싱, 오토스케일링, 모니터링, 배포
+- EB 자체는 무료
+
+- environment는 실제로 서비스되는 웹애플리케이션 하나를 위해서 필요한 EC2 인스턴스, AutoScaling, 각종 환경설정등을 그룹핑한 것
+- Application은 연관된 environment의 그룹
+
+1. 애플리케이션을 생성한다. 
+1. 전단계에서 생성한 애플리케이션에 속한 환경을 생성한다. 
+    1. 환경티어 : 웹서버 환경
+    1. 플랫폼 : PHP
+    1. 애플리케이션 코드 : 샘플
+    1. 추가옵션구성 
+        1. 구성 사전 설정 : 단일 인스턴스(프리티어 사용가능)
+        1. 용량 : 자신에게 필요한 타입 지정
+1. 환경의 주소로 접속한다. 
+1. 코드를 업로드 한다. 
+1. 
