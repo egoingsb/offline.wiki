@@ -237,6 +237,7 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
     1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
 1. ELB 에 /loadtest.php로 접속해서 로드 테스트를 진행한다.     
 
+
 # Elastic Beanstalk (EB)
 웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
 
@@ -258,4 +259,11 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
         1. 용량 : 자신에게 필요한 타입 지정
 1. 환경의 주소로 접속한다. 
 1. 코드를 업로드 한다. 
-1. 
+1. 환경의 주소로 접속한다. => 업로드된 코드가 반영되었는지 확인한다.
+1. 코드를 수정해서 다시 업로드 한다. 
+1. 환경의 주소로 접속한다. => 업로드된 코드가 반영되었는지 확인한다.
+1. 방금 올린 버전을 취소하고 이전 버전으로 롤백을 해본다. 
+1. 구성>소프트웨어>환경 속성의 값을 설정한다. 
+    1. DBHOST, DBUSER, DBPASSWORD의 값을 지정한다. 이때 이름으로는 알파벳대문자와 숫자 언더바 기호만 사용할 수 있다. 다른 값을 사용하면 무시된다. 
+    1. 설정한 값이 애플리케이션에 반영되었는지 확인한다. 
+    ```php $conn = mysqli_connect($_SERVER['DBHOST'], $_SERVER['DBUSER'], $_SERVER['DBPASSWORD'], 'mydb');```
