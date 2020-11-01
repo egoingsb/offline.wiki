@@ -154,7 +154,7 @@ backend, middle, php, application server의 개념을 이해한다.
 1. 데이터베이스 선택
    - ```use mydb;```
 1. 테이블 생성 
-   - ```CREATE TABLE topic(id int NOT NULL, title char(20) NOT NULL, description TINYTEXT); ```
+   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT); ```
 1. 데이터 입력 
 ```sql
 INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
