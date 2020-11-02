@@ -255,7 +255,7 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
 
 ## EC2 생성 및 PHP 애플리케이션
 1. apache, php, php mysql extension 설치 ```apt update; apt install apache2 php php-mysql;```
-2. index.php 구현
+2. index.php 구현  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php
 ```php
 <?php
 $conn = mysqli_connect('db.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
@@ -296,7 +296,7 @@ $sql = 'SELECT * FROM topic';
     </body>
 </html>
 ```
-3. write.php
+3. write.php https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write.php
 ```php
 <html>
     <body>
@@ -315,7 +315,7 @@ cd /var/www/html/
 wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
 unzip aws.zip -d aws
 ```
-5. write_process.php
+5. write_process.php  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write_process.php
 ```php
 <?php
 require 'aws/aws-autoloader.php';
