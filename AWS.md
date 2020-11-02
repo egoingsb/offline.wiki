@@ -249,7 +249,6 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
    - ```use mydb;```
 1. 테이블 생성 
    - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
-``` 
 
 ## S3 버킷 생성
 1. 퍼블릭 액세스 차단 정책을 비활성화합니다. 
