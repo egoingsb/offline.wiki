@@ -154,7 +154,7 @@ backend, middle, php, application server의 개념을 이해한다.
 1. 데이터베이스 선택
    - ```use mydb;```
 1. 테이블 생성 
-   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT); ```
+   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
 1. 데이터 입력 
 ```sql
 INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
@@ -237,6 +237,117 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
     1. 설정을 완료하면 인스턴스 1개가 자동으로 생성된다. ELB와 상관없이 AutoScaling에 의해서 인스턴스는 만들어진다. 
 1. ELB 에 /loadtest.php로 접속해서 로드 테스트를 진행한다.     
 
+# AWS SDK
+AWS의 서비스를 SDK로 이용하는 방법을 소개합니다. 
+여기서는 EC2, RDS. S3, IAM을 사용합니다. 
+
+## RDS 생성 및 설정 
+1. RDS 생성
+1. 데이터베이스 생성 
+   - ```CREATE DATABASE mydb;```
+1. 데이터베이스 선택
+   - ```use mydb;```
+1. 테이블 생성 
+   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
+``` 
+
+## S3 버킷 생성
+1. 퍼블릭 액세스 차단 정책을 비활성화합니다. 
+
+## EC2 생성 및 PHP 애플리케이션
+1. apache, php, php mysql extension 설치 ```apt update; apt install apache2 php php-mysql;```
+1. index.php 구현
+```php
+<?php
+$conn = mysqli_connect('db.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
+$sql = 'SELECT * FROM topic';
+?>
+<html>
+    <body>
+        <h1><a href="/index.php">CLOUD</a></h1>
+        <ul>
+            <?php
+            $query = mysqli_query($conn, $sql);
+            while($row = mysqli_fetch_array($query)){
+            ?>
+                <li><a href="index.php?id=<?php echo $row['id'];?>"><?php echo $row['title'];?></a></li>
+            <?php
+            }
+            ?>
+        </ul>
+        <?php
+        if(empty($_GET['id'])){
+        ?>
+            Hello is ..
+        <?php
+        } else {
+            $query = mysqli_query($conn, "SELECT * FROM topic WHERE id = ".$_GET['id']);
+            $result = mysqli_fetch_array($query);
+        ?>
+            <h1><?php print($result['title']);?></h1>
+            <?php print($result['description']); ?>
+            <br><img src="<?php print($result['thumbnail']); ?>" width="100"><br>
+        <?php
+        }
+        ?>
+        <?php
+            print($_SERVER['SERVER_ADDR']);
+        ?>
+        <a href="write.php">write</a>
+    </body>
+</html>
+```
+1. write.php
+```php
+<html>
+    <body>
+        <form action="write_process.php" method="POST" encType="multipart/form-data">
+                <p><input type="text" name="title" placeholder="title"></p>
+                <p><textarea name="description" placeholder="description"></textarea></p>
+                <p><input type="file" name="uploaded_file"></p>
+                <p><input type="submit"></p>
+        </form>
+    </body>
+</html>
+```
+1. sdk 설치
+```bash 
+cd /var/www/html/
+wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
+unzip aws.zip -d aws
+```
+1. write_process.php
+```php
+<?php
+require 'aws/aws-autoloader.php';
+use Aws\S3\S3Client;
+use Aws\Exception\AwsException;
+//Create a S3Client
+$s3Client = new Aws\S3\S3Client([
+    'version' => 'latest',
+    'region' => 'ap-northeast-2'
+]);
+// Send a PutObject request and get the result object.
+$result = $s3Client->putObject([
+    'ACL'=>'public-read',
+    'Bucket' => 'my-photo-server',
+    'Key' => $_FILES['uploaded_file']['name'],
+    'SourceFile' => $_FILES['uploaded_file']['tmp_name']
+]);
+$s3URL = $result->toArray()['ObjectURL'];
+$conn = mysqli_connect('db.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
+$sql = "INSERT INTO topic (title, description, thumbnail) VALUES('{$_POST['title']}', '{$_POST['description']}', '{$s3URL}')";
+mysqli_query($conn, $sql);
+header('Location: index.php');
+```
+
+## index.php
+```bash
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php -r "if (hash_file('sha384', 'composer-setup.php') === 'c31c1e292ad7be5f49291169c0ac8f683499edddcfd4e42232982d0fd193004208a58ff6f353fde0012d35fdd72bc394') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+php composer-setup.php
+php -r "unlink('composer-setup.php');"
+```
 
 # Elastic Beanstalk (EB)
 웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
