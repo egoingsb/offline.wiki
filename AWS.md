@@ -253,8 +253,16 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
 ## S3 버킷 생성
 1. 퍼블릭 액세스 차단 정책을 비활성화합니다. 
 
+# IAM 보안 설정
+1. IAM으로 접속
+1. 역할생성 
+    1. 사용사례선택에서 EC2 선택
+    1. 권한 정책 연결에서 S3 Full Access 선택
+    1. 역할이름 지정 - role-s3-access
+
 ## EC2 생성 및 PHP 애플리케이션
-1. apache, php, php mysql extension 설치 ```apt update; apt install apache2 php php-mysql;```
+0. EC2 인스턴스 생성시 role-s3-access을 역할로 지정
+1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql;```
 2. index.php 구현  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php
 ```php
 <?php
