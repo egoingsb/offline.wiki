@@ -255,7 +255,8 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
 
 ## EC2 생성 및 PHP 애플리케이션
 1. apache, php, php mysql extension 설치 ```apt update; apt install apache2 php php-mysql;```
-1. index.php 구현```php
+2. index.php 구현
+```php
 <?php
 $conn = mysqli_connect('db.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
 $sql = 'SELECT * FROM topic';
@@ -295,7 +296,7 @@ $sql = 'SELECT * FROM topic';
     </body>
 </html>
 ```
-1. write.php
+3. write.php
 ```php
 <html>
     <body>
@@ -308,13 +309,13 @@ $sql = 'SELECT * FROM topic';
     </body>
 </html>
 ```
-1. sdk 설치
+4. sdk 설치
 ```bash 
 cd /var/www/html/
 wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
 unzip aws.zip -d aws
 ```
-1. write_process.php
+5. write_process.php
 ```php
 <?php
 require 'aws/aws-autoloader.php';
@@ -339,13 +340,6 @@ mysqli_query($conn, $sql);
 header('Location: index.php');
 ```
 
-## index.php
-```bash
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-php -r "if (hash_file('sha384', 'composer-setup.php') === 'c31c1e292ad7be5f49291169c0ac8f683499edddcfd4e42232982d0fd193004208a58ff6f353fde0012d35fdd72bc394') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
-php composer-setup.php
-php -r "unlink('composer-setup.php');"
-```
 
 # Elastic Beanstalk (EB)
 웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
