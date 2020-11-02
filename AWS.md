@@ -262,8 +262,11 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
 
 ## EC2 생성 및 PHP 애플리케이션
 0. EC2 인스턴스 생성시 role-s3-access을 역할로 지정
-1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql;```
-2. index.php 구현  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php
+1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql php-mbstring; sudo service apache2 restart;```
+2.1. RDS VPC security에 EC2 보안 규칙을 허용
+2.2. index.php 
+```cd /var/www/html/; sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php```
+데이터베이스 hostname, user, password 수정
 ```php
 <?php
 $conn = mysqli_connect('db.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
@@ -304,7 +307,8 @@ $sql = 'SELECT * FROM topic';
     </body>
 </html>
 ```
-3. write.php https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write.php
+3. write.php 
+```sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write.php```
 ```php
 <html>
     <body>
@@ -319,11 +323,13 @@ $sql = 'SELECT * FROM topic';
 ```
 4. sdk 설치
 ```bash 
-cd /var/www/html/
-wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
-unzip aws.zip -d aws
+sudo wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
+sudo apt install unzip 
+sudo unzip aws.zip -d aws
 ```
 5. write_process.php  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write_process.php
+```sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write_process.php```
+s3 bucket name, database hostname, user, password 수정
 ```php
 <?php
 require 'aws/aws-autoloader.php';
