@@ -390,13 +390,45 @@ header('Location: index.php');
 
 # Lambda + API Gateway + S3
 
+## S3
+1. S3 버킷을 생성한다. 
+    1. 버킷이름, 퍼블릭 엑세스 차단 설정 해제
+1. 버킷을 웹서버로 변경한다. 
+    1. 속성탭에서 정적 웹 사이트 호스팅 편집
+        1. 활성화
+        1. 인덱스 문서 : index.html,  오류문서:error.html
+        1. 웹서버의 주소로 접속한다. => index.html 파일이 아직 없기 때문에 접속이 안된다.  
+1. 파일을 업로드 한다. 
+url을 API Gateway로 변경한다. 
+```html
+<html>
+    <body>
+        <h1><a href="/index.php">CLOUD</a></h1>
+        <ul></ul>
+        Welcome!!
+        <script>
+            fetch('https://a1065ugh04.execute-api.ap-northeast-2.amazonaws.com/prod/list')
+                .then(function(type){return type.json()})
+                .then(function(data){
+                    var list = JSON.parse(data.body);
+                    var str = '';
+                    for(var i=0; i<list.length; i++){
+                        str += `<li>${list[i].title}</li>`;
+                    } 
+                    document.querySelector('ul').innerHTML = str;
+        })
+        </script>
+    </body>
+</html>
+```
+4. 업로드한 파일을 public으로 지정한다. 
+
 ## Lambda
 1. 람다 함수를 생성한다.
     1. 새로작성을 선택한다. 함수의 이름과 Node.js 를 선택한다. 
 1. index.js 파일의 내용을 아래와 같이 한다. 
 ```javascript
 exports.handler = async (event) => {
-    // TODO implement
     const response = {
         statusCode: 200,
         body: JSON.stringify([
@@ -419,6 +451,8 @@ exports.handler = async (event) => {
 1. 메소드를 생성한다. 
     1. 메소드 타입은 GET
     1. 통합유형:Lambda 함수, Lambda 함수:위에서 만든 함수 지정
+1. CORS 설정을 한다. 
+    1. 작업>CORS 활성화
 1. API 배포
     1. 배포 스테이지 : 새 스테이지, 스테이지 이름 : prod
 1. 접속한다. 
@@ -429,34 +463,3 @@ exports.handler = async (event) => {
 {"statusCode":200,"body":"[{\"id\":1,\"title\":\"ec2\",\"description\":\"ec2 is ...\"},{\"id\":2,\"title\":\"rds\",\"description\":\"rds is ...\"},{\"id\":3,\"title\":\"lambda\",\"description\":\"lambda is ...\"}]"}
 ```
 
-## S3
-1. S3 버킷을 생성한다. 
-    1. 버킷이름, 퍼블릭 엑세스 차단 설정 해제
-1. 버킷을 웹서버로 변경한다. 
-    1. 속성탭에서 정적 웹 사이트 호스팅 편집
-        1. 활성화
-        1. 인덱스 문서 : index.html,  오류문서:error.html
-        1. 웹서버의 주소로 접속한다. => index.html 파일이 아직 없기 때문에 접속이 안된다.  
-1. 파일을 업로드 한다. 
-url을 API Gateway로 변경한다. 
-```html
-<html>
-    <body>
-        <h1><a href="/index.php">CLOUD</a></h1>
-        <ul></ul>
-        Welcome!!
-        <script>
-            fetch('https://a1065ugh04.execute-api.ap-northeast-2.amazonaws.com/prod/list').then(function(type){return type.json()}).then(function(data){
-            var list = JSON.parse(data.body);
-            var str = '';
-            for(var i=0; i<list.length; i++){
-                str += `<li>${list[i].title}</li>`;
-            } 
-            document.querySelector('ul').innerHTML = str;
-        })
-        </script>
-    </body>
-</html>
-```
-    1. 업로드한 파일을 public으로 지정한다. 
-    
