@@ -258,11 +258,11 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
 1. 역할생성 
     1. 사용사례선택에서 EC2 선택
     1. 권한 정책 연결에서 S3 Full Access 선택
-    1. 역할이름 지정 - role-s3-access
+    1. 역할이름 지정 - S3-ACCESS
 
 ## EC2 생성 및 PHP 애플리케이션
-0. EC2 인스턴스 생성시 role-s3-access을 역할로 지정
-1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql php-mbstring; sudo service apache2 restart;```
+0. EC2 인스턴스 생성시 S3-ACCESS을 역할로 지정
+1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql php-mbstring mysql-client php-xml; sudo service apache2 restart;```
 2.1. RDS VPC security에 EC2 보안 규칙을 허용
 2.2. index.php 
 ```cd /var/www/html/; sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php```
@@ -323,9 +323,9 @@ $sql = 'SELECT * FROM topic';
 ```
 4. sdk 설치
 ```bash 
-sudo wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
-sudo apt install unzip 
-sudo unzip aws.zip -d aws
+sudo wget https://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip;
+sudo apt install -y unzip;
+sudo unzip aws.zip -d aws;
 ```
 5. write_process.php  https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write_process.php
 ```sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/write_process.php```
@@ -353,7 +353,9 @@ $sql = "INSERT INTO topic (title, description, thumbnail) VALUES('{$_POST['title
 mysqli_query($conn, $sql);
 header('Location: index.php');
 ```
-
+- Uncaught Error: Class 'SimpleXMLElement' not found : xml 파서 라이브러리가 없음 => apt install php-xml;
+- Uncaught exception 'Aws\S3\Exception\S3Exception' with message,(중략) AWS HTTP error resulted in a `403 Forbidden` (중략) Access Denied : 버킷에 권한이 없음 => 버킷의 퍼블릭 엑세스 차단 설정을 끔
+- The specified bucket does not exist : 버킷이 존재하지 않음 => 코드 상의 버킷의 이름을 변경
 
 # Elastic Beanstalk (EB)
 웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
