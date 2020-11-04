@@ -356,6 +356,8 @@ header('Location: index.php');
 - Uncaught Error: Class 'SimpleXMLElement' not found : xml 파서 라이브러리가 없음 => apt install php-xml;
 - Uncaught exception 'Aws\S3\Exception\S3Exception' with message,(중략) AWS HTTP error resulted in a `403 Forbidden` (중략) Access Denied : 버킷에 권한이 없음 => 버킷의 퍼블릭 엑세스 차단 설정을 끔
 - The specified bucket does not exist : 버킷이 존재하지 않음 => 코드 상의 버킷의 이름을 변경
+- 첨부파일 없이 업로드하면 에러가 발생합니다. 
+- 파일의 용량이 너무 크면 업로드가 안되기 때문에 에러가 발생할 수 있습니다. 
 
 # Elastic Beanstalk (EB)
 웹애플리케이션을 운영하기 위해서 필요한 기능을 종합적으로 제공하는 서비스 
