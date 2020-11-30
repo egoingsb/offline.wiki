@@ -187,3 +187,11 @@ var app = http.createServer(function (request, response) {
 });
 app.listen(80);
 ```
+
+- `sudo crontab -e`에서 아래 내용을 추가
+  - `@reboot sudo pm2 start /home/ubuntu/nodejs-aws/3.js`
+- 이미지 생성
+- 이미지로 인스턴스 생성
+  - 재부팅 비활성화
+- 이미지로 인스턴스 만들기
+  - 인스턴스를 만들 때 security group을 rds에서 허용한 것으로 지정
