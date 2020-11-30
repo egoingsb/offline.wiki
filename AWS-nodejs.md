@@ -55,3 +55,42 @@ var app = http.createServer(function(request,response){
 });
 app.listen(80);
 ```
+- `sudo node 1.js`
+
+- nodejs와 web server의 차이점을 느껴봅시다.  
+  
+2.js
+```js
+var http = require('http');
+var app = http.createServer(function(request,response){
+    var content = Math.random();
+    response.end(`
+    <h1><a href="index.html">WEB</a></h1>
+    <ul>
+        <li><a href="html.html">html</a></li>
+        <li><a href="nodejs.html">nodejs</a></li>
+        <li><a href="mysql.html">mysql</a></li>
+    </ul>
+    <h2>Welcome</h2>
+    ${content}    
+    `);
+});
+app.listen(80);
+````
+- `node 2.js`
+
+- rds를 생성합니다. 
+- rds의 VPC security group에 EC2 security group를 등록해서 접속을 허용합니다. 
+- `sudo apt install mysql-client`
+- `mysql -uadmin -p -hHOST-NAME`
+- 데이터베이스 생성 
+   - ```CREATE DATABASE mydb;```
+- 데이터베이스 선택
+   - ```use mydb;```
+- 테이블 생성 
+   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
+- 데이터 입력 
+```sql
+INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
+INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
+INSERT INTO topic VALUES(3, 'CF', 'CF is ..');```
