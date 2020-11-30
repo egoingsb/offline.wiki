@@ -99,7 +99,8 @@ app.listen(80);
 ```sql
 INSERT INTO topic (id,title,description) VALUES(1, 'S3', 'S3 is ..');
 INSERT INTO topic (id,title,description) VALUES(2, 'EC2', 'EC2 is ..');
-INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');```
+INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');
+```
 - npm 패키지 설치
 - `npm init`
 - `npm i mysql`
