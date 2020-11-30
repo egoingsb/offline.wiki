@@ -35,3 +35,22 @@ HTML is hypertext markup language
 - `sudo apt install nodejs npm`
 - `npm install --global local-web-server`
 - `sudo ws --port 80`
+
+- nodejs를 이용한 최소한의 구현을 해봅시다. 
+1.js
+```js
+var http = require('http');
+var app = http.createServer(function(request,response){
+    response.end(`
+    <h1><a href="index.html">WEB</a></h1>
+    <ul>
+        <li><a href="html.html">html</a></li>
+        <li><a href="nodejs.html">nodejs</a></li>
+        <li><a href="mysql.html">mysql</a></li>
+    </ul>
+    <h2>Welcome</h2>
+    Hello WEB!!    
+    `);
+});
+app.listen(80);
+```
