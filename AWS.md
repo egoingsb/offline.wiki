@@ -157,10 +157,9 @@ backend, middle, php, application server의 개념을 이해한다.
    - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
 1. 데이터 입력 
 ```sql
-INSERT INTO topic VALUES(1, 'S3', 'S3 is ..');
-INSERT INTO topic VALUES(2, 'EC2', 'EC2 is ..');
-INSERT INTO topic VALUES(3, 'CF', 'CF is ..');
-```
+INSERT INTO topic (id,title,description) VALUES(1, 'S3', 'S3 is ..');
+INSERT INTO topic (id,title,description) VALUES(2, 'EC2', 'EC2 is ..');
+INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');```
 
 # PHP & MySQL 
 1. sudo apt install php-mysql : php & mysql 연동
