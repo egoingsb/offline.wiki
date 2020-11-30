@@ -104,8 +104,35 @@ INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');
 - npm 패키지 설치
 - `npm init`
 - `npm i mysql`
-- nodejs 모듈
-3.js  
+- nodejs 모듈  
+- mysql을 nodejs로 제어하는 방법을 살펴봅시다.   
+3.js 
+```js
+var mysql = require('mysql');
+var connection = mysql.createConnection({
+    host: 'database-1.cdbrt00yi2pz.ap-northeast-2.rds.amazonaws.com',
+    user: 'admin',
+    password: '11111111',
+    database: 'mydb'
+});
+connection.connect(function (err) {
+    if (err) {
+        console.error('error connecting: ' + err.stack);
+        return;
+    }
+    console.log('connected as id ' + connection.threadId);
+    connection.query('select * from topic', function (error, results, fields) {
+      console.log('error=>', error);
+      console.log('results=>', results);
+      for(var i=0; i<results.length; i++){
+        console.log(i, results[i].title);
+      }
+    });
+    connection.end();
+});
+```
+
+- web-mysql 앱을 만들어봅시다.
 ```js
 var mysql = require('mysql');
 var http = require('http');
