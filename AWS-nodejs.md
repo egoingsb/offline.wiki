@@ -7,7 +7,7 @@ https://bit.ly/aws-node
   
 index.html
 ```html
-<h1>WEB</h1>
+<h1><a href="index.html">WEB</a></h1>
 <ul>
     <li><a href="html.html">html</a></li>
     <li><a href="nodejs.html">nodejs</a></li>
@@ -18,7 +18,7 @@ Hello WEB!!
 ```
 html.html
 ```html
-<h1>WEB</h1>
+<h1><a href="index.html">WEB</a></h1>
 <ul>
     <li><a href="html.html">html</a></li>
     <li><a href="nodejs.html">nodejs</a></li>
