@@ -33,7 +33,7 @@ HTML is hypertext markup language
 - `git clone 저장소 주소`을 입력해서 저장소를 서버로 deploy합니다. 
 - `sudo apt update`
 - `sudo apt install nodejs npm`
-- `npm install --global local-web-server`
+- `sudo npm install --global local-web-server`
 - `sudo ws --port 80`
 - 동작하는 것을 확인한 후에 ws를 바로 꺼주세요. EC2 instance connect는 timeout 시간이 짧습니다. 타임아웃이 되면 기존에 동작하던 ws가 계속 동작하고 있기 때문에 port가 충돌되는 문제가 발생할 수 있습니다. 
 
