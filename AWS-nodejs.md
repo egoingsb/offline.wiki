@@ -3,7 +3,7 @@ https://bit.ly/aws-node
 
 # 수업순서
 - github.com 에 저장소를 만듭니다.  
-  - 저정소명 : nodejs-on-aws
+  - 저정소명 : nodejs-aws
   - 저장소는 Public으로 지정해주세요.
 - github.com 에 아래와 같은 소스코드를 만듭니다.  
 
