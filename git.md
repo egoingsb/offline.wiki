@@ -252,10 +252,8 @@ git revert HEAD@{2};
 ```https://github.com/egoingsb/git-linear-binary-compare.git```
 ```
 echo "1 linearsearch unhappy bug" >> foo.txt ; git add foo.txt; git commit -m 1;
-for i in {2..100} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
-echo "101 binary search happy bug" >> foo.txt ; git add foo.txt; git commit -m 101;
-for i in {102..125} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
-echo "126 binary search unhappy bug" >> foo.txt ; git add foo.txt; git commit -m 126;
+for i in {2..125} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+echo "126 binary search bug" >> foo.txt ; git add foo.txt; git commit -m 126;
 for i in {127..199} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
 echo "200 linear search happy bug" >> foo.txt ; git add foo.txt; git commit -m 200;
 ```
