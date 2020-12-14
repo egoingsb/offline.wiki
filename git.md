@@ -257,3 +257,11 @@ echo "126 binary search bug" >> foo.txt ; git add foo.txt; git commit -m 126;
 for i in {127..199} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
 echo "200 linear search happy bug" >> foo.txt ; git add foo.txt; git commit -m 200;
 ```
+#### bisect 
+1. git bisect start 
+1. git bisect bad
+1. git bisect good 문제가 없는 커밋 아이디 
+1. git bisect good과 bad를 반복한다. 
+1. good과 bad가 같은 커밋을 가리키면 bisect 탐색 작업이 끝난다. 
+1. git bisect reset 
+1. 버그를 수정하고 커밋한다. 
