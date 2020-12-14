@@ -1,7 +1,7 @@
 # 이곳으로 오는 주소 ⇨ http://bit.ly/git-offline
 
 # 필수로 설치해주세요.
-- git : https://git-scm.com/ (git 설치 프로그램, 깃이 설치되는 경로를 변경하지 말아주세요)
+- git : https://git-scm.com/ (git 설치 프로그램, 깃이 설치되는 경로를 변경하지 말아주세요)<br>맥에서는 터미널을 열고 git 명령어를 입력하면 자동으로 설치가 됩니다.
 - vscode : https://code.visualstudio.com/ (코드 에디터 프로그램, 포터블 버전은 사용하지 말아주세요)
 
 # 강사가 설치를 특별히 요청했을 때만 설치해주세요. 
