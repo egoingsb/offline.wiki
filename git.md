@@ -248,3 +248,7 @@ git commit -am "4";
 git revert HEAD@{2};
 # 1 - 2 - 4
 ```
+### 버그 찾기
+for i in {1..100} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+echo "101 bug" >> foo.txt ; git add foo.txt; git commit -m 101;
+for i in {102..200} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
