@@ -249,6 +249,11 @@ git revert HEAD@{2};
 # 1 - 2 - 4
 ```
 ### 버그 찾기
-for i in {1..125} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
-echo "126 bug" >> foo.txt ; git add foo.txt; git commit -m 126;
-for i in {127..200} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+```https://github.com/egoingsb/git-linear-binary-compare.git```
+```echo "1 liner search unhappy bug" >> foo.txt ; git add foo.txt; git commit -m 1;
+for i in {2..100} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+echo "101 binary search happy bug" >> foo.txt ; git add foo.txt; git commit -m 101;
+for i in {102..125} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+echo "126 binary search unhappy bug" >> foo.txt ; git add foo.txt; git commit -m 126;
+for i in {127..199} ; do echo $i >> foo.txt; git add foo.txt; git commit -m "$i"; done;
+echo "200 liner search happy bug" >> foo.txt ; git add foo.txt; git commit -m 200;```
