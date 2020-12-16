@@ -268,19 +268,19 @@ echo "200 linear search happy bug" >> foo.txt ; git add foo.txt; git commit -m 2
 
 
 ## submodule
-main) git submodule add ../sub/ lib 
- - .gitmodule과 lib이 state area로 올라온다. .gitmodule은 디렉토리와 저장소의 정보가 담겨있고, lib에는 저장소의 마지막 버전 정보가 담겨있다. 
-main) git commit -am "add submodule to lib"
- - .gitmodule과 lib의 마지막 버전을 버전 관리한다. 
-sub) echo 1 > main.txt; git add main.txt; git commit -am "sub 1"
- - 서브 프로젝트에 새로운 버전이 생겼다. 
-main) cd lib; git pull; cd ..; == git submodule update --remote --recursive
-git add lib; git commit -m "update lib sub1"
- - lib 내부에서 최신 버전으로 업데이트를 한다. 그리고 lib 폴더를 커밋해서 마지막 버전을 동기화 한다. 
-main2) git clone main main2; 
- - 서브 모듈이 포함된 저장소를 클론 한다. 
-main2) git submodule init; git submodule update;
- - lib의 마지막 버전을 pull한다. 
+ - main) git submodule add ../sub/ lib 
+ <br>.gitmodule과 lib이 state area로 올라온다. .gitmodule은 디렉토리와 저장소의 정보가 담겨있고, lib에는 저장소의 마지막 버전 정보가 담겨있다. 
+ - main) git commit -am "add submodule to lib"
+ <br>.gitmodule과 lib의 마지막 버전을 버전 관리한다. 
+ - sub) echo 1 > main.txt; git add main.txt; git commit -am "sub 1"
+ <br>서브 프로젝트에 새로운 버전이 생겼다. 
+ - main) cd lib; git pull; cd ..; == git submodule update --remote --recursive
+ - git add lib; git commit -m "update lib sub1"
+ <br>lib 내부에서 최신 버전으로 업데이트를 한다. 그리고 lib 폴더를 커밋해서 마지막 버전을 동기화 한다. 
+ - main2) git clone main main2; 
+ <br>서브 모듈이 포함된 저장소를 클론 한다. 
+ - main2) git submodule init; git submodule update;
+ <br>lib의 마지막 버전을 pull한다. 
 
  - git submodule status : 디렉토리에 연결된 마지막 버전을 알려준다. 
  - git submodule summary : 디렉토리에 연결된 마지막 버전과 현재 버전이 다를 때 그 차이를 보여준다. 
