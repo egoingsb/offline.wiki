@@ -13,7 +13,11 @@ header, nav, article 태그가 너무 복잡합니다.
 
 ## 도약
 각 태그를 Header, Nav, Article 라는 이름의 컴포넌트로 만들어서 단순화 해보세요.
-
+```
+<Header />
+<Nav />
+<Article />
+```
 # step1
 
 ## 소스
