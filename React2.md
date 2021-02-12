@@ -80,29 +80,13 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
  - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
  - 실습 : https://stackblitz.com/edit/react-step-2
 
-<!-------- step 4 할 차례 ----->
 
+# step 4
 
-# step 3
+## 목표
+컴포넌트에 이벤트 인터페이스를 추가해서 핸들러의 상태 변화를 통보 받을 수 있도록 하고 싶다. 
 
-## 소스
-https://kdt-gitlab.elice.io/Teacher/react-steps/-/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
-
-## 실습
-https://stackblitz.com/edit/react-step-3
-
-## 알아야 할 것 
-모든 컴포넌트는 props를 통해서만 데이터를 입력 받을 수 있습니다. 데이터의 흐름은 상위 컴포넌트에서 하위 컴포넌트를 통해서만 흐르밉니다. 이를 통해서 애플리케이션의 복잡도를 낮출 수 있습니다. 아래의 그림에서 props 부분을 이해해야 합니다. 
-
-![](https://blog.kakaocdn.net/dn/rH4LA/btqF16Gn9C4/yUtBnxdij7DpdL7ySN6IQ0/img.png)
-
-## 성취
-재사용 가능하고, 커스터마이징 가능한 컴포넌트를 만들었습니다. 컴포넌트 함수의 파리미터(props)의 용법을 알게 되었습니다. 
-
-## 불만족
-HTML 태그 처럼 컴포넌트에도 이벤트를 설치해서 컴포넌트에서 발생하는 일에 따라서 자동화된 처리를 하고 싶습니다. 
-
-## 도약
+## 힌트
 아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요. 
 ```
 <Header onChangeMode={function(){
@@ -116,6 +100,16 @@ HTML 태그 처럼 컴포넌트에도 이벤트를 설치해서 컴포넌트에�
   // topic_id에 해당하는 토픽이 article 영역에 노출됩니다. 
 }}>
 ```
+## 알아야 할 것 
+모든 컴포넌트는 props를 통해서만 데이터를 입력 받을 수 있습니다. 데이터의 흐름은 상위 컴포넌트에서 하위 컴포넌트를 통해서만 흐르밉니다. 이를 통해서 애플리케이션의 복잡도를 낮출 수 있습니다. 아래의 그림에서 props 부분을 이해해야 합니다. 
+
+![](https://blog.kakaocdn.net/dn/rH4LA/btqF16Gn9C4/yUtBnxdij7DpdL7ySN6IQ0/img.png)
+
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
+ - 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
+ - 실습 : https://stackblitz.com/edit/react-step-4
+
 
 # step 4
 ## 소스
