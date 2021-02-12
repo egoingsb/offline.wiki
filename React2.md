@@ -100,53 +100,6 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
   // topic_id에 해당하는 토픽이 article 영역에 노출됩니다. 
 }}>
 ```
-## 알아야 할 것 
-모든 컴포넌트는 props를 통해서만 데이터를 입력 받을 수 있습니다. 데이터의 흐름은 상위 컴포넌트에서 하위 컴포넌트를 통해서만 흐르밉니다. 이를 통해서 애플리케이션의 복잡도를 낮출 수 있습니다. 아래의 그림에서 props 부분을 이해해야 합니다. 
-
-![](https://blog.kakaocdn.net/dn/rH4LA/btqF16Gn9C4/yUtBnxdij7DpdL7ySN6IQ0/img.png)
-
-## 결과
- - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
- - 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
- - 실습 : https://stackblitz.com/edit/react-step-4
-
-
-# step 4
-## 소스
-https://kdt-gitlab.elice.io/Teacher/react-steps/-/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
-
-## 실습
-https://stackblitz.com/edit/react-step-4
-
-## 알아야 할 것 
-1. 컴포넌트의 사용자가 이벤트 핸들러를 설치해서 컴포넌트와 상호작용 할 수 있도록 하는 방법을 이해해야 합니다. 
-1. 부모 컴포넌트가 자식 컴포넌트로 데이터를 전달 할 때는 props를 사용합니다. 자식 컴포넌트가 부모 컴포넌트를 변경해야 하는 경우는 props를 통해서 전달한 이벤트 핸들러 함수를 호출하는 것으로 처리 합니다. 
-1. 아래의 그림에서 props와 state의 관계를 이해할 수 있어야 합니다. 
-
-![](https://blog.kakaocdn.net/dn/rH4LA/btqF16Gn9C4/yUtBnxdij7DpdL7ySN6IQ0/img.png)
-
-
-## 성취
-컴포넌트에 이벤트를 설치해서 상호작용하는 방법을 알았습니다. 
-
-## 불만족
-쓰기 기능을 구현하고 싶습니다. 
-
-## 도약
-아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요. 
-```
-<control onChangeMode={function(mode){
-  // create, update, delete와 관련된 처리
-}}></control>
-```
-
-# step 5
-
-## 소스
-https://kdt-gitlab.elice.io/Teacher/react-steps/-/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
-
-## 실습
-https://stackblitz.com/edit/react-step-5
 
 ## 알아야 할 것 
 1. 데이터를 변경할 때는 불변성을 유지하도록 주의 합니다. 
@@ -157,9 +110,23 @@ https://stackblitz.com/edit/react-step-5
 1. immutable 과 관련된 이슈는 다음 영상을 참고하세요. https://opentutorials.org/module/4075
 1. immutable.js 와 같은 라이브러리를 이용하는 것을 추천합니다. 
 
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
+ - 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
+ - 실습 : https://stackblitz.com/edit/react-step-4
 
-## 성취
-리액트에서 데이터를 다루는 방법을 알게 되었습니다. 
+
+# step 5
+
+## 목표
+글생성 기능을 추가합니다. 리액트에서 데이터를 다루는 방법을 알게 되었습니다. 
+
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
+ - 뱐걍시힝 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
+ - 실습 : https://stackblitz.com/edit/react-step-5
+
+
 
 ## 불만족
 읽기 기능을 구현하고 싶습니다. 
