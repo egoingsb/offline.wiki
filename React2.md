@@ -57,27 +57,12 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
  - 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/a91065184c004d0c3776f23546538d01e98146ef
  - 실습 : https://stackblitz.com/edit/react-step-2
 
+# step 3
 
+## 목표
+컴포넌트가 너무 경직 되어 있습니다. HTML 태그 처럼 속성을 통해서 컴포넌트를 커스터마이징 하고 싶습니다.
 
-
-
-## 다음작업 
-https://stackblitz.com/edit/react-step-2?file=README.md
-
-# step 2
-## 소스
-https://kdt-gitlab.elice.io/Teacher/react-steps/-/commit/a91065184c004d0c3776f23546538d01e98146ef
-
-## 실습
-https://stackblitz.com/edit/react-step-2
-
-## 성취
-컴포넌트를 만들 수 있게 되었습니다. 
-
-## 불만족
-컴포넌트가 너무 경직 되어 있습니다. HTML 태그 처럼 속성을 통해서 컴포넌트를 커스터마이징 하고 싶습니다. 
-
-## 도약
+## 힌트
 아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요. 
 ```
 <Nav
@@ -89,6 +74,14 @@ https://stackblitz.com/edit/react-step-2
 />
 <Article title="제목" description="본문" />
 ```
+
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/e4c77e955799bd1ae873690ffcc9d7a728aab68b
+ - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
+ - 실습 : https://stackblitz.com/edit/react-step-2
+
+<!-------- step 4 할 차례 ----->
+
 
 # step 3
 
