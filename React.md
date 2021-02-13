@@ -174,4 +174,30 @@ react 에서 ajax 통신하는 방법
 - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/557117e272a9be23ac5d8bde9eee5f7911d0b1ad
 - 실습 : https://stackblitz.com/edit/react-step-9-ajax
 
+# step 9 - route
+[이번 임무는 step8을 선행학습으로 하고 있습니다](#step-8)
 
+## 목표
+UI에 따라서 페이지 리로딩 없이 URL이 변경되고, URL에 따라서 적당한 정보가 표시되도록 개선하고 싶습니다. 
+
+## 알아야 할 것
+ - history.pushState를 이용해서 URL을 변경하는 방법
+
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/094140449fc4bee2e0172c13dd64ceed7b8d21f6
+ - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/094140449fc4bee2e0172c13dd64ceed7b8d21f6
+ - 실습 : https://stackblitz.com/edit/react-step-9-route
+
+# step 10 - route
+
+## 목표
+step 9 - route 에서 구현한 내용을 react-route-dom을 이용해서 개선하고 싶습니다. 
+
+## 알아야할 것
+ - react-route-dom을 이용하는 방법
+ - react-route-dom을 이용해서 if 문을 없애고, 보다 단순하게 코드를 제어할 수 있게 됨을 공감
+
+## 결과
+ - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
+ - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
+ - 실습 : https://stackblitz.com/edit/react-step-10-route
