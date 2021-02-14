@@ -87,19 +87,27 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 컴포넌트에 이벤트 인터페이스를 추가해서 핸들러의 상태 변화를 통보 받을 수 있도록 하고 싶다.
 
 ## 힌트
-아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요.
+mode, selectedId state를 만들고, mode에 따라서 UI가 달라자고, selectedId에 따라서 선택한 토픽이 결정되도록 코딩하세요. 
+```
+var [mode, setMode] = useState("WELCOME");
+var [selectedId, setSelectedId] = useState(null);
+```
+
+콤포넌트에는 아래와 같이 이벤트를 설치할 수 있도록 해야 합니다. 
 ```
 <Header onChangeMode={function(){
-  // 웰컴 페이지가 article 영역에 노출됩니다. 
+  // mode를 'WELCOME'로 바뀌게 합니다. 그 결과 웰컴 페이지가 article 영역에 노출됩니다. 
 }}>
 <Nav={[
   {id:1, title:'html', description:'html is...'},
   {id:2, title:'css', description:'css is...'},
   {id:3, title:'js', description:'js is...'}
 ]} onChangeMode={function(topic_id){
-  // topic_id에 해당하는 토픽이 article 영역에 노출됩니다. 
+  // mode는 'READ, selectedId 는 topic_id로 변경되도록 합니다. 
+  // 그 결과 topic_id에 해당하는 토픽이 article 영역에 노출됩니다. 
 }}>
 ```
+
 
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
