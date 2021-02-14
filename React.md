@@ -145,6 +145,7 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 </ul>
 ```
 
+<br><br>
 
 ```
 <Create
@@ -157,7 +158,9 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
     }}
   />
 ```
-위의 코드는 아래와 코드를 실행시킵니다. 
+
+
+위의 코드는 아래와 같은 코드를 실행시킵니다. 
 ```
 <article>
   <h1>Create</h1>
@@ -190,6 +193,84 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 
 ## 목표
 수정 기능을 추가하고 싶습니다.
+
+## 알아야 할 것
+- 폼을 수정할 때는 onChage 이벤트를 통해서 state 값을 수정하고, 수정된 state값이 value에 반영될 수 있도록 처리해야 합니다. 
+```
+var [title, setTitle] = useState(props.data.title);
+```
+```
+<input
+    type="text"
+    name="title"
+    placeholder="title"
+    value={title}
+    onChange={function(e) {
+      setTitle(e.target.value);
+    }}
+/>
+```
+
+## 힌트
+아래의 코드는
+```
+<Update
+        data={selectedTopic}
+        onUpdate={function(data) {
+          console.log("update");
+          var newTopics = [...topics];
+          for (var i = 0; i < newTopics.length; i++) {
+            console.log(newTopics[i].id, data.id);
+            if (newTopics[i].id === data.id) {
+              newTopics[i].title = data.title;
+              newTopics[i].description = data.description;
+              break;
+            }
+          }
+          setTopics(newTopics);
+          setMode("READ");
+        }}
+      />
+    );
+```
+아래의 UI를 만들어냅니다. 
+```
+    <article>
+      <h1>Update</h1>
+      <form
+        action="topics"
+        method="put"
+        onSubmit={function(e) {
+          todo
+        }}
+      >
+        <p>
+          <input
+            type="text"
+            name="title"
+            placeholder="title"
+            value={title}
+            onChange={function(e) {
+              todo
+            }}
+          />
+        </p>
+        <p>
+          <textarea
+            name="description"
+            placeholder="description"
+            value={description}
+            onChange={function(e) {
+              todo
+            }}
+          />
+        </p>
+        <p>
+          <input type="submit" />
+        </p>
+      </form>
+    </article>
+```
 
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/374950f1f16ed83fa157a69a7884fa2fb33958cb
