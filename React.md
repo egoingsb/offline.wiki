@@ -121,6 +121,66 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 1. immutable 과 관련된 이슈는 다음 영상을 참고하세요. https://opentutorials.org/module/4075
 1. immutable.js 와 같은 라이브러리를 이용하는 것을 추천합니다.
 
+## 힌트
+아래와 같이 사용할 수 있는 모드 전환 제어 버튼을 만들어보세요. 
+```jsx
+<Control
+    onChangeMode={function(mode) {
+        setMode(mode);
+    }}
+/>
+```
+위의 코드는 아래의 내용을 article 영역에 추가합니다. 
+```
+<ul>
+  <li>
+    <input
+      type="button"
+      value="create"
+      onClick={function() {
+        // todo
+      }}
+    />
+  </li>
+</ul>
+```
+
+
+```
+<Create
+    onCreate={function(data) {
+      data.id = nextId;
+      setTopics([...topics, data]);
+      setSelectedId(nextId);
+      setMode("READ");
+      setNextId(nextId + 1);
+    }}
+  />
+```
+위의 코드는 아래와 코드를 실행시킵니다. 
+```
+<article>
+  <h1>Create</h1>
+  <form
+    action="topics"
+    method="post"
+    onSubmit={function(e) {
+      // todo
+    }}
+  >
+    <p>
+      <input type="text" name="title" placeholder="title" />
+    </p>
+    <p>
+      <textarea name="description" placeholder="description" />
+    </p>
+    <p>
+      <input type="submit" />
+    </p>
+  </form>
+</article>
+```
+
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
 - 뱐걍시힝 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
@@ -196,6 +256,11 @@ step 9 - route 에서 구현한 내용을 react-route-dom을 이용해서 개선
 ## 알아야할 것
  - react-route-dom을 이용하는 방법
  - react-route-dom을 이용해서 if 문을 없애고, 보다 단순하게 코드를 제어할 수 있게 됨을 공감
+
+## 참고
+ - 기본 사용법 : https://stackblitz.com/edit/react-router-dom-1
+ - 파라미터 강의 : https://stackblitz.com/edit/react-router-dom-22
+ - 
 
 ## 결과
  - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
