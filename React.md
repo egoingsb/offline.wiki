@@ -129,6 +129,20 @@ var [selectedId, setSelectedId] = useState(null);
 1. immutable 과 관련된 이슈는 다음 영상을 참고하세요. https://opentutorials.org/module/4075
 1. immutable.js 와 같은 라이브러리를 이용하는 것을 추천합니다.
 
+## 힌트 
+아래와 같은 모습으로 조작되는 Create 컴포넌트를 만들어보세요. 
+```
+<Create
+  onCreate={function(data) {
+    data.id = nextId;
+    setTopics([...topics, data]);
+    setSelectedId(nextId);
+    setMode("READ");
+    setNextId(nextId + 1);
+  }}
+/>
+```
+
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
 - 뱐걍시힝 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
