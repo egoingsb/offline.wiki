@@ -271,6 +271,17 @@ var [title, setTitle] = useState(props.data.title);
 ## 목표
 삭제를 구현하고 싶습니다.
 
+## 힌트
+```
+<Control
+    onChangeMode={function(mode) {
+      if (mode === "DELETE") {
+        todo 
+      }
+    }}
+/>
+```
+
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
 - 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
