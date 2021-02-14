@@ -13,7 +13,7 @@
 ## 목표
 아래의 코드를 리액트화하고 싶다.
 ```html
-<header>
+      <header>
         <h1>WEB</h1>
       </header>
       <nav>
