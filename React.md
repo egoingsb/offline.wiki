@@ -311,8 +311,8 @@ react 에서 ajax 통신하는 방법
 .env.development.template => .env.development 로 변경해서 서버와 통신 할 REACT_APP_API_URL 값을 셋팅해줘야 한다.
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/557117e272a9be23ac5d8bde9eee5f7911d0b1ad
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/557117e272a9be23ac5d8bde9eee5f7911d0b1ad
+- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/fc1212d102bc7c6f522fe360ae73d90a10c8023f
+- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/fc1212d102bc7c6f522fe360ae73d90a10c8023f
 - 실습 : https://stackblitz.com/edit/react-step-9-ajax
 
 # step 9 - route
