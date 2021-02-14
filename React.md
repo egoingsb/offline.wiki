@@ -217,18 +217,7 @@ var [title, setTitle] = useState(props.data.title);
 <Update
         data={selectedTopic}
         onUpdate={function(data) {
-          console.log("update");
-          var newTopics = [...topics];
-          for (var i = 0; i < newTopics.length; i++) {
-            console.log(newTopics[i].id, data.id);
-            if (newTopics[i].id === data.id) {
-              newTopics[i].title = data.title;
-              newTopics[i].description = data.description;
-              break;
-            }
-          }
-          setTopics(newTopics);
-          setMode("READ");
+          todo
         }}
       />
     );
