@@ -3,6 +3,13 @@
 ## 목표
 리액트의 개발환경을 구축하고 싶다.
 
+## 힌트
+1. nodejs 설치
+1. npm i create-react-app
+1. create-react-app myapp
+1. cd myapp
+1. npm start
+
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
 - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
