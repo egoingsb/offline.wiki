@@ -372,6 +372,42 @@ export default function App() {
 ## 목표
 코드가 너무 많아졌습니다. 코드를 파일로 분리해서 정리 정돈하고 싶습니다.
 
+## 알아야 할 것 
+export, import <br>
+https://stackblitz.com/edit/react-exim?file=src/App.js <br>
+MyModule.js
+```
+// 외부에 노출을 원하지 않는 함수
+function privateFunc() {
+  return "private";
+}
+// privateFunc를 이용해서 외부에서 사용되도록 고안된 함수
+function publicFunc() {
+  return privateFunc() + " + " + "public";
+}
+// 외부에서 사용할 수 있도록 export 한다.
+export { publicFunc };
+// 외부에서 renamedFunc로 사용하도록 한다.
+export { publicFunc as renamedFunc };
+// var, const, let도 가능하다.
+export var publicVar = "public var";
+function defaultFunc() {
+  return "default";
+}
+export default defaultFunc;
+```
+App.js
+```
+import { publicFunc } from "./MyModule";
+console.log(publicFunc());
+import { renamedFunc } from "./MyModule";
+console.log(renamedFunc());
+import { publicVar } from "./MyModule";
+console.log(publicVar);
+import my from "./MyModule";
+console.log(my());
+```
+
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
 - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
