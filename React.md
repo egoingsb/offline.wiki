@@ -55,9 +55,24 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 ## 힌트
 각 태그를 Header, Nav, Article 라는 이름의 컴포넌트로 만들어서 단순화 해보세요.
 ```
-<Header />
-<Nav />
-<Article />
+function Header() {
+  //todo
+}
+function Nav() {
+  //todo
+}
+function Article() {
+  //todo
+}
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <Nav />
+      <Article />
+    </div>
+  );
+}
 ```
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/a91065184c004d0c3776f23546538d01e98146ef
@@ -72,20 +87,33 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 ## 힌트
 아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요.
 ```
-<Nav
-  data={[
-    { id: 1, title: "html", description: "html is..." },
-    { id: 2, title: "css", description: "css is..." },
-    { id: 3, title: "js", description: "js is..." }
-  ]}
-/>
-<Article title="제목" description="본문" />
+function Nav(props) {
+  //todo
+}
+function Article(props) {
+  //todo
+}
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <Nav
+        data={[
+          { id: 1, title: "html", description: "html is..." },
+          { id: 2, title: "css", description: "css is..." },
+          { id: 3, title: "js", description: "js is..." }
+        ]}
+      />
+      <Article title="제목" description="본문" />
+    </div>
+  );
+}
 ```
 
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/e4c77e955799bd1ae873690ffcc9d7a728aab68b
 - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
-- 실습 : https://stackblitz.com/edit/react-step-2
+- 실습 : https://stackblitz.com/edit/react-step-3
 
 
 # step 4
@@ -94,18 +122,38 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 컴포넌트에 이벤트 인터페이스를 추가해서 핸들러의 상태 변화를 통보 받을 수 있도록 하고 싶다.
 
 ## 힌트
-아래와 같은 인터페이스를 가지고 있는 컴포넌트를 만들어보세요.
 ```
-<Header onChangeMode={function(){
-  // 웰컴 페이지가 article 영역에 노출됩니다. 
-}}>
-<Nav={[
-  {id:1, title:'html', description:'html is...'},
-  {id:2, title:'css', description:'css is...'},
-  {id:3, title:'js', description:'js is...'}
-]} onChangeMode={function(topic_id){
-  // topic_id에 해당하는 토픽이 article 영역에 노출됩니다. 
-}}>
+function Header(props) {
+  //todo
+}
+function Nav(props) {
+  //todo
+}
+export default function App() {
+  var article = null;
+  if (mode === "WELCOME") {
+    // todo
+  } else if (mode === "READ") {
+    // todo
+  }
+  return (
+    <div>
+      <Header
+        onChangeMode={function() {
+          setMode("WELCOME");
+        }}
+      />
+      <Nav
+        data={topics}
+        onChangeMode={function(topic_id) {
+          setMode("READ");
+          setSelectedId(topic_id);
+        }}
+      />
+      {article}
+    </div>
+  );
+}
 ```
 
 ## 결과
@@ -127,70 +175,79 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
       참고 : https://gist.github.com/aluksidadi/10aa07c6f007efc587f793212548ad51
 1. immutable 과 관련된 이슈는 다음 영상을 참고하세요. https://opentutorials.org/module/4075
 1. immutable.js 와 같은 라이브러리를 이용하는 것을 추천합니다.
+1. 기존 js 문법의 문제점과 immutable.js를 사용하는 이유 : https://docs.google.com/spreadsheets/d/1tn5YI9wDZieZOwJHCaT_cQuixw64tr_iv3Pv6AqdfI8/edit#gid=0
 
 ## 힌트
-아래와 같이 사용할 수 있는 모드 전환 제어 버튼을 만들어보세요. 
-```jsx
-<Control
-    onChangeMode={function(mode) {
-        setMode(mode);
-    }}
-/>
 ```
-위의 코드는 아래의 내용을 article 영역에 추가합니다. 
-```
-<ul>
-  <li>
-    <input
-      type="button"
-      value="create"
-      onClick={function() {
-        // todo
-      }}
-    />
-  </li>
-</ul>
-```
+function Create(props) {
+  return (
+    <article>
+      <h1>Create</h1>
+      <form
+        action="topics"
+        method="post"
+        onSubmit={function(e) {
+          //todo
+        }}
+      >
+        <p>
+          <input type="text" name="title" placeholder="title" />
+        </p>
+        <p>
+          <textarea name="description" placeholder="description" />
+        </p>
+        <p>
+          <input type="submit" />
+        </p>
+      </form>
+    </article>
+  );
+}
+function Control(props) {
+  return ( 
+    <ul>
+      <li>
+        <input
+          type="button"
+          value="create"
+          onClick={function() {
+            //todo
+          }}
+        />
+      </li>
+    </ul>
+  );
+}
+export default function App() {
+  var article = null;
+  if (mode === "WELCOME") {
+  } else if (mode === "READ") {
+  } else if (mode === "CREATE") {
+    article = (
+      <Create
+        onCreate={function(data) {
+          data.id = nextId;
+          setTopics([...topics, data]);
+          setSelectedId(nextId);
+          setMode("READ");
+          setNextId(nextId + 1);
+        }}
+      />
+    );
+  }
+  return (
+    <div>
+      //...
+      <Control
+        onChangeMode={function(mode) {
+          setMode(mode);
+        }}
+      />
+    </div>
+  );
+}
 
-<br><br>
-
 ```
-<Create
-    onCreate={function(data) {
-      data.id = nextId;
-      setTopics([...topics, data]);
-      setSelectedId(nextId);
-      setMode("READ");
-      setNextId(nextId + 1);
-    }}
-  />
-```
-
-
-위의 코드는 아래와 같은 코드를 실행시킵니다. 
-```
-<article>
-  <h1>Create</h1>
-  <form
-    action="topics"
-    method="post"
-    onSubmit={function(e) {
-      // todo
-    }}
-  >
-    <p>
-      <input type="text" name="title" placeholder="title" />
-    </p>
-    <p>
-      <textarea name="description" placeholder="description" />
-    </p>
-    <p>
-      <input type="submit" />
-    </p>
-  </form>
-</article>
-```
-
 ## 결과
 - 전체코드 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
 - 뱐걍시힝 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
@@ -202,42 +259,22 @@ header, nav, article 태그가 너무 복잡합니다. 이들을 컴포넌트화
 수정 기능을 추가하고 싶습니다.
 
 ## 알아야 할 것
-- 폼을 수정할 때는 onChage 이벤트를 통해서 state 값을 수정하고, 수정된 state값이 value에 반영될 수 있도록 처리해야 합니다. 
-```
-var [title, setTitle] = useState(props.data.title);
-```
-```
-<input
-    type="text"
-    name="title"
-    placeholder="title"
-    value={title}
-    onChange={function(e) {
-      setTitle(e.target.value);
-    }}
-/>
-```
+- 폼을 수정할 때는 onChange 이벤트를 통해서 state 값을 수정하고, 수정된 state값이 value에 반영될 수 있도록 처리해야 합니다. 
+
 
 ## 힌트
-아래의 코드는
 ```
-<Update
-        data={selectedTopic}
-        onUpdate={function(data) {
-          todo
-        }}
-      />
-    );
-```
-아래의 UI를 만들어냅니다. 
-```
+function Update(props) {
+  var [title, setTitle] = useState(props.data.title);
+  var [description, setDescription] = useState(props.data.description);
+  return (
     <article>
       <h1>Update</h1>
       <form
         action="topics"
         method="put"
         onSubmit={function(e) {
-          todo
+          //todo
         }}
       >
         <p>
@@ -247,7 +284,7 @@ var [title, setTitle] = useState(props.data.title);
             placeholder="title"
             value={title}
             onChange={function(e) {
-              todo
+              //todo 
             }}
           />
         </p>
@@ -257,7 +294,7 @@ var [title, setTitle] = useState(props.data.title);
             placeholder="description"
             value={description}
             onChange={function(e) {
-              todo
+              //todo
             }}
           />
         </p>
@@ -266,6 +303,42 @@ var [title, setTitle] = useState(props.data.title);
         </p>
       </form>
     </article>
+  );
+}
+function Control(props) {
+  //todo
+}
+export default function App() {
+  //todo
+  } else if (mode === "UPDATE") {
+    var selectedTopic = null;
+    for (var i = 0; i < topics.length; i++) {
+      if (topics[i].id === selectedId) {
+        selectedTopic = topics[i];
+        break;
+      }
+    }
+    article = (
+      <Update
+        data={selectedTopic}
+        onUpdate={function(data) {
+          var newTopics = [...topics];
+          for (var i = 0; i < newTopics.length; i++) {
+            if (newTopics[i].id === data.id) {
+              newTopics[i].title = data.title;
+              newTopics[i].description = data.description;
+              break;
+            }
+          }
+          setTopics(newTopics);
+          setMode("READ");
+        }}
+      />
+    );
+  }
+  //...
+}
+
 ```
 
 ## 결과
