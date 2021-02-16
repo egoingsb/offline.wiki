@@ -11,8 +11,8 @@
 1. npm start
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
+- 변경점 : https://github.com/egoing/react-tutorial-steps/commit/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
 - 실습 : https://stackblitz.com/edit/react-step-0
 
 # step1
@@ -43,8 +43,8 @@
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/51ce11f02e5d1d1694ba4db22e21d96b27ad3fdf
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/51ce11f02e5d1d1694ba4db22e21d96b27ad3fdf
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/51ce11f02e5d1d1694ba4db22e21d96b27ad3fdf
+- 변경점 : https://github.com/egoing/react-tutorial-steps/commit/51ce11f02e5d1d1694ba4db22e21d96b27ad3fdf
 - 실습 : https://stackblitz.com/edit/react-step-1
 
 # step2
@@ -75,8 +75,8 @@ export default function App() {
 }
 ```
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/a91065184c004d0c3776f23546538d01e98146ef
-- 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/a91065184c004d0c3776f23546538d01e98146ef
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/a91065184c004d0c3776f23546538d01e98146ef
+- 변경사항 : https://github.com/egoing/react-tutorial-steps/commit/a91065184c004d0c3776f23546538d01e98146ef
 - 실습 : https://stackblitz.com/edit/react-step-2
 
 # step 3
@@ -111,8 +111,8 @@ export default function App() {
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/e4c77e955799bd1ae873690ffcc9d7a728aab68b
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/e4c77e955799bd1ae873690ffcc9d7a728aab68b
+- 변경점 : https://github.com/egoing/react-tutorial-steps/commit/e4c77e955799bd1ae873690ffcc9d7a728aab68b
 - 실습 : https://stackblitz.com/edit/react-step-3
 
 
@@ -157,8 +157,8 @@ export default function App() {
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
-- 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/ae3f98bc9e2e4d2a90058c483530b32f12433768
+- 변경사항 : https://github.com/egoing/react-tutorial-steps/commit/ae3f98bc9e2e4d2a90058c483530b32f12433768
 - 실습 : https://stackblitz.com/edit/react-step-4
 
 
@@ -249,8 +249,8 @@ export default function App() {
 
 ```
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
-- 뱐걍시힝 : https://github.com/egoing/react-offline-class-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
+- 뱐걍시힝 : https://github.com/egoing/react-tutorial-steps/commit/251d88a7643cad924876e4c0c81e26c022ebdb89
 - 실습 : https://stackblitz.com/edit/react-step-5
 
 # step 6
@@ -342,8 +342,8 @@ export default function App() {
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/374950f1f16ed83fa157a69a7884fa2fb33958cb
-- 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/374950f1f16ed83fa157a69a7884fa2fb33958cb
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/374950f1f16ed83fa157a69a7884fa2fb33958cb
+- 변경사항 : https://github.com/egoing/react-tutorial-steps/commit/374950f1f16ed83fa157a69a7884fa2fb33958cb
 - 실습 : https://stackblitz.com/edit/react-step-6
 
 # step 7
@@ -363,8 +363,8 @@ export default function App() {
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
-- 변경사항 : https://github.com/egoing/react-offline-class-steps/commit/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
+- 변경사항 : https://github.com/egoing/react-tutorial-steps/commit/8b31c2b0f5ab8d68e8d9c57ff65d27a5f71849ae
 - 실습 : https://stackblitz.com/edit/react-step-7
 
 # step 8
@@ -409,8 +409,8 @@ console.log(my());
 ```
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
+- 변경점 : https://github.com/egoing/react-tutorial-steps/commit/cfeb2c02f8f16350ddc308ab0a7e83d588fdfaa5
 - 실습 : https://stackblitz.com/edit/react-step-8
 
 
@@ -427,8 +427,8 @@ react 에서 ajax 통신하는 방법
 .env.development.template => .env.development 로 변경해서 서버와 통신 할 REACT_APP_API_URL 값을 셋팅해줘야 한다.
 
 ## 결과
-- 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/fc1212d102bc7c6f522fe360ae73d90a10c8023f
-- 변경점 : https://github.com/egoing/react-offline-class-steps/commit/fc1212d102bc7c6f522fe360ae73d90a10c8023f
+- 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/fc1212d102bc7c6f522fe360ae73d90a10c8023f
+- 변경점 : https://github.com/egoing/react-tutorial-steps/commit/fc1212d102bc7c6f522fe360ae73d90a10c8023f
 - 실습 : https://stackblitz.com/edit/react-step-9-ajax
 
 # step 9 - route
@@ -441,8 +441,8 @@ UI에 따라서 페이지 리로딩 없이 URL이 변경되고, URL에 따라서
  - history.pushState를 이용해서 URL을 변경하는 방법
 
 ## 결과
- - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/094140449fc4bee2e0172c13dd64ceed7b8d21f6
- - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/094140449fc4bee2e0172c13dd64ceed7b8d21f6
+ - 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/094140449fc4bee2e0172c13dd64ceed7b8d21f6
+ - 변경점 : https://github.com/egoing/react-tutorial-steps/commit/094140449fc4bee2e0172c13dd64ceed7b8d21f6
  - 실습 : https://stackblitz.com/edit/react-step-9-route
 
 # step 10 - route
@@ -460,6 +460,6 @@ step 9 - route 에서 구현한 내용을 react-route-dom을 이용해서 개선
  - 
 
 ## 결과
- - 전체코드 : https://github.com/egoing/react-offline-class-steps/tree/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
- - 변경점 : https://github.com/egoing/react-offline-class-steps/commit/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
+ - 전체코드 : https://github.com/egoing/react-tutorial-steps/tree/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
+ - 변경점 : https://github.com/egoing/react-tutorial-steps/commit/c226218a8db7c6e6a38529a6b3e71e67ef3a24a9
  - 실습 : https://stackblitz.com/edit/react-step-10-route
