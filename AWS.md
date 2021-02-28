@@ -1,20 +1,26 @@
 ## https://bit.ly/_AWS_ 을 브라우저에 입력해서 이곳으로 올 수 있어요. 
 
+# 수업의 목표
+이 수업은 웹애플리케이션을 클라우드 플랫폼인 AWS 위에서 구동하는 방법을 익힙니다. 단순한 웹애플리케이션이 복잡해지는 과정에서 클라우드 컴퓨팅이 어떤 장점을 제공하는지를 경험해보는 수업입니다. 
+
 # 준비작업
 1. aws에 회원가입합니다. 
-1. git을 설치합니다. https://git-scm.com/
+1. git을 설치합니다. https://git-scm.com/ (git과 vscode를 동시에 설치하지 마세요)
 1. vscode( https://code.visualstudio.com/ )를 설치합니다. portable 버전은 설치하지 마세요.
 
 # 혼자 학습하기 
-https://seomal.org 를 통해서 온라인 강의를 찾을 수 있습니다. 
+웹 기본 강의 : https://opentutorials.org/course/3084 <br>
+AWS 기본 강의 : https://opentutorials.org/module/3814 <br>
+더 많은 강의는 지식지도 서말 (https://seomal.com/map/1/35)을 통해서 찾을 수 있습니다. 
 
 # 예제 파일
-https://github.com/egoingsb/offline/tree/master/AWS
+수업에서 사용되는 예제는 아래 경로의 저장소에 있습니다. 
+http://bit.ly/aws-example-
 
-# WEB 수업
-[[WEB]]
+# WEB 기본 수업
+웹의 기초를 학습합니다. 
 
-# 예제파일
+## 예제파일
 index.html
 ```html
 <html>
@@ -57,49 +63,57 @@ ec2.html
 </html>
 ```
 
-# IaaS, PaaS, SaaS
-- https://4.bp.blogspot.com/-ZhQYKf2ZjRA/WOcKP0GEoAI/AAAAAAAABpI/wfTtsdubGlU-sXvezTAR-Fof0i7wXKI9gCLcB/s1600/20170406CloudModels.png
-- https://qph.fs.quoracdn.net/main-qimg-f52c3833504e879de23bc9ebcc7344e5.webp
+# 클라우드 컴퓨팅이란 무엇인가?
+
+## 클라우드 컴퓨팅의 분류 
+클라우드 컴퓨팅은 IaaS, PaaS, SaaS로 나눌 수 있습니다. 
+![클라우드 컴퓨팅의 분류](./AWS/category.png)
+![분류 별 서비스들](./AWS/serviceByCategory.webp)
 
 # S3
+## 목표
+S3는 AWS의 파일 서버입니다.
 - PaaS에 대한 이해
 - 클라우드의 편의성에 대한 공감
+
+## 실습절차
 1. 버킷을 생성한다. 
 1. 버킷으로 파일을 업로드 한다. 
 1. 파일을 다운로드 한다. 
 1. 파일을 누구나 다운로드 할 수 있도록 한다. => 권한 : 모든 퍼블릭 엑세스 차단 해제 => 퍼블릭으로 지정
 1. 웹서버로서 s3를 사용한다. 
 1. 요금체계 : https://aws.amazon.com/ko/s3/pricing/
-1. 클래스별 요금 체계 : https://docs.google.com/spreadsheets/d/114szGETmz8zKz0gPPaHBPmx5n0CO5fMzcNbmO0zOc4k/edit?usp=sharing
+1. 클래스별 요금 체계 : https://bit.ly/37TQ4lv
 1. 가용성과 내구성
 1. S3의 클래스 변경
 
+
 # EC2
+## 목표
 - IaaS에 대한 이해
 - 컴퓨터를 임대하는 개념에 대한 이해
 
-1. CLI 학습 - https://opentutorials.org/module/3747
-2. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
-3. EC2 instance connect로 접속한다. 
-4. sudo apt update; sudo apt install apache2 : Apache2 설치 
-5. cd /var/www/html : 웹페이지가 위치하는 폴더로 이동한다. 
-6. 웹사이트에 접속해본다. => 접속이 안된다. 
-7. Security Group을 설정한다. => http 인바운드를 80번 포트로 변경한다. 
-8. 웹서버에 접속한다. => 접속이 된다. 
-9. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
-10. sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
-11. EC2의 가격 정책을 확인한다. 
+## EC2fmf dnlgks 
+리눅스의 주요명령을 사용할 수 있어야 합니다. 
+- 현재 디렉토리 확인 : `pwd`
+- 파일 확인 : `ls`
+- 디렉토리 생성 : `mkdir`
+- 디렉토리 이동 : `cd`
+- 디렉토리 및 파일 삭제 : `rm`
+- 원격제어 : `ssh -i key.pem ubuntu@ip`
+- 업로드 : `scp -i key.pem * ubuntu@ip`
+- VI
+  - ESC => 명령어 모드
+  - i => 입력 모드 
+  - x => 한글자 cut
+  - dd => 한줄 cut
+  - u => undo
+  - :w => 저장
+  - :q => 종료
+  - :wq => 저장 & 종료
 
-# CloudFront
-[[https://github.com/egoingsb/offline/blob/master/cloudfront.png?raw=true]]
-- Distribution 생성
-  - Origin : 도메인 지정 
-  - Cache and origin request settings => Create a new policy => Minimum TTL => 300 
-- http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
-  - ex : https://tools.keycdn.com/performance 
-  - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
-- 가격 정책을 확인한다. (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/images/Charges.png)
 
+<!--
 # Visual Studio Code Remote Development
 1. sudo chmod 400 key.pem : 윈도우 외의 경우 key.pem 파일의 권한을 400으로 한다. 
 1. remote development 확장 기능을 설치한다. https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack 
@@ -109,22 +123,38 @@ ec2.html
 4. /Users/username/.ssh/config 파일을 선택한다. 
 5. ssh -i key.pem ubuntu@ip -A 입력 후 엔터 
 6. /User/username/.ssh/config 파일에 저장
+-->
 
-# SSH 연결
-```ssh -i key.pem ubuntu@ip```
+## 실습절차
+1. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
+1. EC2 instance connect로 접속한다. 
+1. sudo apt update; sudo apt install apache2 : Apache2 설치 
+1. cd /var/www/html : 웹페이지가 위치하는 폴더로 이동한다. 
+1. 웹사이트에 접속해본다. => 접속이 안된다. 
+1. Security Group을 설정한다. => http 인바운드를 80번 포트로 변경한다. 
+1. 웹서버에 접속한다. => 접속이 된다. 
+1. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
+1. sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
+1. EC2의 가격 정책을 확인한다. 
 
-# SCP 전송
-```scp -i key.pem * ubuntu@ip```
+# CloudFront
+## 목표
+- Edge, Region에 대한 이해
+- CDN에 대한 이해
+- 분산된 인프라의 효용에 대한 이해
 
-# VI
-1. ESC => 명령어 모드 
-   1. x => 한글자 cut
-   2. dd => 한줄 cut
-   3. u => undo
-   5. :w => 저장
-   6. :q => 종료
-   7. :wq => 저장 & 종료 
-2. i : 입력 모드
+## CloudFront의 동작원리
+![](./AWS/cloudfront.png)
+
+## 절차
+1. Distribution 생성
+   - Origin : 도메인 지정 
+   - Cache and origin request settings => Create a new policy => Minimum TTL => 300 
+1. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
+   - ex : https://tools.keycdn.com/performance 
+   - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
+1. 가격 정책을 확인한다. https://amzn.to/3kz34Ci
+![](./AWS/Charges.png)
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다.
@@ -150,7 +180,7 @@ backend, middle, php, application server의 개념을 이해한다.
      - 예: MySQL/Aurora, port : 3306, source : sg-051d8bcb0def21458
    - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 됨 
 1. 데이터베이스 생성 
-   - ```CREATE DATABASE mydb;```
+   - `CREATE DATABASE mydb;`
 1. 데이터베이스 선택
    - ```use mydb;```
 1. 테이블 생성 
@@ -159,7 +189,8 @@ backend, middle, php, application server의 개념을 이해한다.
 ```sql
 INSERT INTO topic (id,title,description) VALUES(1, 'S3', 'S3 is ..');
 INSERT INTO topic (id,title,description) VALUES(2, 'EC2', 'EC2 is ..');
-INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');```
+INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');
+```
 
 # PHP & MySQL 
 1. sudo apt install php-mysql : php & mysql 연동
@@ -174,7 +205,7 @@ https://github.com/egoingsb/offline/blob/master/AWS/database.php
 3. 보안 그룹이 RDS에 연결될 수 있도록 조치한다. 이전 인스턴스의 보안 그룹을 재사용하는 것이 바람직하다. 
 
 # Elastic Load Balancer
-1. Scale up VS Scale out의 비교
+Scale up은 하나의 컴퓨터 사양을 높이는 방법이고, Scale out은 여러대의 컴퓨터가 협력해서 하나의 일을 수행하도록 하는 방법이다. 
 
 ## 단순한 분산 컴퓨팅
 1. EC2
