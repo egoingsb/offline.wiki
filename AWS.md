@@ -153,38 +153,44 @@ S3는 AWS의 파일 서버입니다.
 1. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
    - ex : https://tools.keycdn.com/performance 
    - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
-1. 가격 정책을 확인한다. https://amzn.to/3kz34Ci
-![](./AWS/Charges.png)
+1. 가격 정책을 확인한다. https://amzn.to/3kz34Ci<br>![](./AWS/Charges.png)
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다.
-1. sudo apt update && sudo apt install php  
-2. remote : sudo chmod -R 777 /var/www/html # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
-3. https://github.com/egoingsb/offline/blob/master/AWS/simple.php 를 만든다. 
-4. local : scp -i key.pem * ubuntu@ip:/var/www/html # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
-5. tail -f /var/www/apache2/error.log : apache, php의 오류를 출력한다. 
+
+## 절차
+1. `sudo apt update && sudo apt install php`
+2. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
+3. https://bit.ly/3kDhrp1 를 만든다. 
+4. local : `scp -i key.pem * ubuntu@ip:/var/www/html` # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
+5. `tail -f /var/www/apache2/error.log` : apache, php의 오류를 출력한다. 
 
 
 # RDS - Database - MySQL
+## 목표
+- 데이터베이스의 이해 
+- 클라우드 환경에서 운영하는 방법의 이해
+
+## 절차 
 1. RDS 인스턴스 생성 
    - 제품 : MySQL
    - 모드 : 프로덕션
-   - 마스터 사용자 이름과 마스터 암호 입력 - admin, qwertyuiop 권장 (절대로 실제 서비스에 이런 아이디/비밀번호를 이용하면 안됩니다)
+   - 마스터 사용자 이름과 마스터 암호 입력 - admin, qwertyuiop  (절대로 실제 서비스에 이런 아이디/비밀번호를 이용하면 안됩니다)
    - DB 인스턴스 크기 : 버스터블 클래스 - micro
    - 스토리지 : 마그네틱
    - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
 1. 접속
-   - apt install mysql-client : mysql client 설치 
-   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 안됨
+   - `apt install mysql-client` : mysql client 설치 
+   - `mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com` => 접속 안됨
    - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록 
      - 예: MySQL/Aurora, port : 3306, source : sg-051d8bcb0def21458
-   - mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com => 접속 됨 
+   - `mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com` => 접속 됨 
 1. 데이터베이스 생성 
    - `CREATE DATABASE mydb;`
 1. 데이터베이스 선택
-   - ```use mydb;```
+   - `use mydb;`
 1. 테이블 생성 
-   - ```CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL); ```
+   - `CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL);`
 1. 데이터 입력 
 ```sql
 INSERT INTO topic (id,title,description) VALUES(1, 'S3', 'S3 is ..');
@@ -193,11 +199,53 @@ INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');
 ```
 
 # PHP & MySQL 
-1. sudo apt install php-mysql : php & mysql 연동
-1. sudo service apache2 restart : apache2 재시작 
 
+## 목표
+- 데이터베이스를 웹프로젝트에 도입
+- 데이터베이스를 이용하는 이유에 대한 이해 
+
+## 절차 
+1. `sudo apt install php-mysql` : php & mysql 연동
+1. `sudo service apache2 restart` : apache2 재시작 
 1. index.php
-https://github.com/egoingsb/offline/blob/master/AWS/database.php
+```php
+<?php
+$conn = mysqli_connect('database-1.cdbrt00yi2paz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
+$sql = 'SELECT * FROM topic';
+?>
+<html>
+    <body>
+        <h1><a href="/index.php">CLOUD</a></h1>
+        <ul>
+            <?php
+            $query = mysqli_query($conn, $sql);
+            while($row = mysqli_fetch_array($query)){
+            ?>
+                <li><a href="index.php?id=<?php echo $row['id'];?>"><?php echo $row['title'];?></a></li>
+            <?php
+            }
+            ?>
+        </ul>
+        <?php
+        if(empty($_GET['id'])){
+        ?>
+            Hello is ..
+        <?php
+        } else {
+            $query = mysqli_query($conn, "SELECT * FROM topic WHERE id = ".$_GET['id']);
+            $result = mysqli_fetch_array($query);
+        ?> 
+            <h1><?php echo $result['title'];?></h1>
+            <?php echo $result['description']; ?>
+        <?php
+        } 
+        ?>
+        <?php
+            print($_SERVER['SERVER_ADDR']);
+        ?>
+    </body>
+</html>
+```
 
 # Scale up 
 1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는 문제는 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
