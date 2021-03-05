@@ -117,6 +117,69 @@ git config --global core.editor "nano"
 ### foo.txt에 내용을 추가하면서 파일 생성
 ```for i in {a..f} ; do echo $i > foo.txt; git add foo.txt; git commit -m "$i"; done;```
 
+## 충돌실험 
+git init conflict
+cd conflict
+echo "1
+-
+-
+2
+-
+-
+3
+-
+-
+4" > work.txt;
+git add work.txt;
+git commit -am "start";
+git checkout -b exp
+echo "1
+-
+-
+E2
+-
+-
+3
+-
+-
+4" > work.txt
+git commit -am "E2";
+echo "1
+-
+-
+E2
+-
+-
+3
+-
+-
+E4" > work.txt
+git commit -am "E4";
+git checkout master;
+git checkout -b master;
+echo "1
+-
+-
+2
+-
+-
+M3
+-
+-
+4" > work.txt;
+git commit -am "M3";
+echo "1
+-
+-
+2
+-
+-
+M3
+-
+-
+M4" > work.txt;
+git commit -am "M4";
+
 ## rebase 충돌 실험
 https://www.icloud.com/keynote/0L29YPsBkbTRSfiPWtT1rl6fg#keynote_2
 ### 충돌 나는 경우
