@@ -118,6 +118,7 @@ git config --global core.editor "nano"
 ```for i in {a..f} ; do echo $i > foo.txt; git add foo.txt; git commit -m "$i"; done;```
 
 ## 충돌실험 
+```bash
 git init conflict
 cd conflict
 echo "1
@@ -179,6 +180,7 @@ M3
 -
 M4" > work.txt;
 git commit -am "M4";
+```
 
 ## rebase 충돌 실험
 https://www.icloud.com/keynote/0L29YPsBkbTRSfiPWtT1rl6fg#keynote_2
