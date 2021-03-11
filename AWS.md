@@ -339,10 +339,10 @@ AWS의 서비스를 SDK로 이용하는 방법을 소개합니다.
     1. 역할이름 지정 - S3-ACCESS
 
 ## EC2 생성 및 PHP 애플리케이션
-0. EC2 인스턴스 생성시 S3-ACCESS을 역할로 지정
+1. EC2 인스턴스 생성시 S3-ACCESS을 역할로 지정
 1. apache, php, php mysql extension 설치 ```sudo apt update; sudo apt install apache2 php php-mysql php-mbstring mysql-client php-xml; sudo service apache2 restart;```
-2.1. RDS VPC security에 EC2 보안 규칙을 허용
-2.2. index.php 
+  1. RDS VPC security에 EC2 보안 규칙을 허용
+  1. index.php 
 ```cd /var/www/html/; sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/sdk/index.php```
 데이터베이스 hostname, user, password 수정
 ```php
