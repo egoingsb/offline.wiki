@@ -85,7 +85,9 @@ S3는 AWS의 파일 서버입니다.
 1. 요금체계 : https://aws.amazon.com/ko/s3/pricing/
 1. 클래스별 요금 체계 : https://bit.ly/37TQ4lv
 1. 가용성과 내구성
-1. S3의 클래스 변경
+   1. 가용성 : 99.99 - 년간 52.56분 다운타임
+   2. 내구성 : 99.999999999 - 년간 0.000000001% 손실(10,000,000개의 객체를 저장할 경우 1만 년 동안 객체 1개가 손실될 확률)
+2. S3의 클래스를 변경해본다.
 
 
 # EC2
@@ -111,6 +113,17 @@ S3는 AWS의 파일 서버입니다.
   - :w => 저장
   - :q => 종료
   - :wq => 저장 & 종료
+- Nano
+  - Ctrl + o : save
+  - Ctrl + w : search
+  - M (메타키) : ESC
+  - M + a : 블록시작, 블록종료
+  - M + 6 : 클립보드 복사
+  - Ctrl + u : 클립보드 붙여넣기 
+  - ^_ : 원하는 행으로 이동
+  - M-} : 들여쓰기
+  - M-{ : 내어쓰기
+  - M-M : 마우스 모드 on / off
 
 
 <!--
@@ -127,15 +140,22 @@ S3는 AWS의 파일 서버입니다.
 
 ## 실습절차
 1. 인스턴스를 생성한다. (ubuntu 20 이상 버전을 사용해야 EC2 instant connect를 설정없이 사용할 수 있습니다)
-1. EC2 instance connect로 접속한다. 
-1. sudo apt update; sudo apt install apache2 : Apache2 설치 
-1. cd /var/www/html : 웹페이지가 위치하는 폴더로 이동한다. 
-1. 웹사이트에 접속해본다. => 접속이 안된다. 
-1. Security Group을 설정한다. => http 인바운드를 80번 포트로 변경한다. 
-1. 웹서버에 접속한다. => 접속이 된다. 
-1. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
-1. sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
-1. EC2의 가격 정책을 확인한다. 
+   1. OS : ubuntu 
+   2. type : t2.nano or t2.micro
+   3. security group : 22 (80은 일부러 개방하지 않음)
+   4. key pair 다운로드
+   5. unix 계열 OS 에서는 `chmod 400 key_pair.pem` 로 권한을 제한한다. 
+2. EC2 instance connect로 접속한다. 
+   1. 클라우드 콘솔에서 연결을 하거나, `ssh -i key_pair.pem ubuntu@ip`로 접속
+3. Apache 설치
+   1. `sudo apt update; sudo apt install apache2`  
+4. `cd /var/www/html` : 웹페이지가 위치하는 폴더로 이동한다. 
+5. 웹사이트에 접속해본다. => 접속이 안된다. 
+6. Security Group을 설정한다. => http 인바운드를 80번 포트로 변경한다. 
+7. 웹서버에 접속한다. => 접속이 된다. 
+8. sudo rm index.html : 웹페이지를 삭제해본다. => 페이지를 찾을 수 없다고 나온다. 이 파일이 홈페이지임을 확인한다. 
+9.  sudo nano index.html : 웹페이지를 만들고 다시 접속해본다. 
+10. EC2의 가격 정책을 확인한다. 
 
 # CloudFront
 ## 목표
@@ -148,12 +168,17 @@ S3는 AWS의 파일 서버입니다.
 
 ## 절차
 1. Distribution 생성
-   - Origin : 도메인 지정 
+   - Origin : 도메인 지정 (ip는 사용하면 안됨) 
    - Cache and origin request settings => Create a new policy => Minimum TTL => 300 
-1. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다. 
-   - ex : https://tools.keycdn.com/performance 
+1. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다.<br> 캐쉬를 만들기 위해서 여러번 접속한 후 결과를 확인한다.  
+   - ex1 : https://www.uptrends.com/tools/cdn-performance-check
+   - ex2 : https://tools.keycdn.com/performance 
    - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
 1. 가격 정책을 확인한다. https://amzn.to/3kz34Ci<br>![](./AWS/Charges.png)
+   - origin -> edge : free
+   - edge -> origin : 유료
+   - edge -> client : 유료
+   - http request : 유료
 
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다.
@@ -161,9 +186,9 @@ backend, middle, php, application server의 개념을 이해한다.
 ## 절차
 1. `sudo apt update && sudo apt install php`
 2. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
-3. https://bit.ly/3kDhrp1 를 만든다. 
-4. local : `scp -i key.pem * ubuntu@ip:/var/www/html` # 로컬의 수정 파일을 원격 저장소로 업로드 한다. 
-5. `tail -f /var/www/apache2/error.log` : apache, php의 오류를 출력한다. 
+3. index.php를 만든다.
+   - `wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/simple.php -O /var/www/html/index.php`  
+4. `tail -f /var/log/apache2/error.log` : apache, php의 오류를 출력한다. 
 
 
 # RDS - Database - MySQL
@@ -174,13 +199,14 @@ backend, middle, php, application server의 개념을 이해한다.
 ## 절차 
 1. RDS 인스턴스 생성 
    - 제품 : MySQL
-   - 모드 : 프로덕션
+   - 모드 : 프리티어
    - 마스터 사용자 이름과 마스터 암호 입력 - admin, qwertyuiop  (절대로 실제 서비스에 이런 아이디/비밀번호를 이용하면 안됩니다)
    - DB 인스턴스 크기 : 버스터블 클래스 - micro
    - 스토리지 : 마그네틱
    - 가용성 및 내구성 : 대기 인스턴스를 생성하지 마십시오. 
+   - 퍼블릭 엑세스 가능 : 예
 1. 접속
-   - `apt install mysql-client` : mysql client 설치 
+   - `sudo apt install mysql-client` : mysql client 설치 
    - `mysql -uadmin -p -hdatabase-1.cdbrt00yi2pa.ap-northeast-2.rds.amazonaws.com` => 접속 안됨
    - EC2 인스턴스의 보안그룹 이름을 RDS VPC 보안 그룹의 허용 엑세스 포인트로 등록 
      - 예: MySQL/Aurora, port : 3306, source : sg-051d8bcb0def21458
