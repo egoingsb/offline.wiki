@@ -275,11 +275,20 @@ $sql = 'SELECT * FROM topic';
 
 # Scale up 
 1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는 문제는 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
-2. EC2 인스턴스를 이미지로 만든다. # 이미지가 생성될 때 접속이 잠시 끊길 수 있다. 
+2. EC2 인스턴스를 이미지로 만든다.
+   1. 이미지가 생성될 때 접속이 잠시 끊길 수 있다. 
+   2. 인스턴스는 아이피가 변경된다. 아이피를 고정하기 위해서는 elastic ip를 사용해야 한다. 
 3. 보안 그룹이 RDS에 연결될 수 있도록 조치한다. 이전 인스턴스의 보안 그룹을 재사용하는 것이 바람직하다. 
 
-# Elastic Load Balancer
-Scale up은 하나의 컴퓨터 사양을 높이는 방법이고, Scale out은 여러대의 컴퓨터가 협력해서 하나의 일을 수행하도록 하는 방법이다. 
+# Launch Template
+1. Launch Template은 자주 생성하는 인스턴스의 설정을 저장했다가 원클릭으로 인스턴스를 생성해주는 기능이다.  온라인 강의 : https://youtu.be/ue7Rk20p_EA
+2. EC2 인스턴스를 이용해서 이미지를 생성한다. 
+3. 생성된 이미지로 Launch Template을 생성한다. 
+   1. 인스턴스 타입으로 t2를 사용하면 현시점에서 `The t2.nano instance type does not support specifying CpuOptions` 와 같은 오류가 발생한다. t3계열을 사용한다. 
+4. Launch Template을 이용해서 인스턴스를 생성한다.
+
+# Scale out (주인공 : ELB)
+Scale up은 하나의 컴퓨터 사양을 높이는 방법이고, Scale out은 여러대의 컴퓨터가 협력해서 하나의 일을 수행하도록 하는 방법이다. ELB를 이용해서 scale out 하는 방법을 익힌다. 
 
 ## 단순한 분산 컴퓨팅
 1. EC2
