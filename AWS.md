@@ -183,12 +183,19 @@ https://opentutorials.org/module/3838
 ## 절차
 1. Distribution 생성
    - Origin : 도메인 지정 (ip는 사용하면 안됨) 
-   - Cache and origin request settings => Create a new policy => Minimum TTL => 300 
-1. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다.<br> 캐쉬를 만들기 위해서 여러번 접속한 후 결과를 확인한다.  
+   - Cache and origin request settings => Create a new policy => Minimum TTL => 300
+2. 슬로우 앱을 만든다. 
+   1. `sudo apt update; sudo apt install php;`
+   2. sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/loadtest.php
+3. 캐쉬의 개념을 살펴본다.
+   1. ㅣloadtest.php에 접속해본다. 
+   2. developer tools의 network 기능의 소요시간을 관찰한다. 
+   3. cpu 점유율을 관찰한다.  
+4. http load test global 과 같은 검색어로 도구를 찾아서 속도 테스트를 한다.<br> 캐쉬를 만들기 위해서 여러번 접속한 후 결과를 확인한다.  
    - ex1 : https://www.uptrends.com/tools/cdn-performance-check
    - ex2 : https://tools.keycdn.com/performance 
    - 직접 EC2에 접속하는 것과 cloud front를 통해서 접속하는 것 사이의 성능 차이를 확인해본다. 
-1. 가격 정책을 확인한다. https://amzn.to/3kz34Ci<br>![](./AWS/Charges.png)
+6. 가격 정책을 확인한다. https://amzn.to/3kz34Ci<br>![](./AWS/Charges.png)
    - origin -> edge : free
    - edge -> origin : 유료
    - edge -> client : 유료
@@ -204,7 +211,7 @@ https://opentutorials.org/course/3130
 1. `sudo apt update && sudo apt install php`
 2. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
 3. index.php를 만든다.
-   - `wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/simple.php -O /var/www/html/index.php`  
+   - `https://raw.githubusercontent.com/egoingsb/offline/master/AWS/simple.php`  
 4. `tail -f /var/log/apache2/error.log` : apache, php의 오류를 출력한다. 
 
 
@@ -256,8 +263,9 @@ https://opentutorials.org/course/3167
 
 ## 절차 
 1. `sudo apt install php-mysql` : php & mysql 연동
-1. `sudo service apache2 restart` : apache2 재시작 
-1. index.php
+2. `sudo service apache2 restart` : apache2 재시작 
+3. `cd /var/www/html/;sudo wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/php-mysql.php`
+4. index.php
 ```php
 <?php
 $conn = mysqli_connect('database-1.cdbrt00yi2paz.ap-northeast-2.rds.amazonaws.com', 'admin', 'qwertyuiop', 'mydb');
