@@ -80,6 +80,9 @@ S3는 AWS의 파일 서버입니다.
 - PaaS에 대한 이해
 - 클라우드의 편의성에 대한 공감
 
+## 온라인 강의
+https://opentutorials.org/module/3815
+
 ## 실습절차
 1. 리존을 선택한다.
 2. 버킷을 생성한다. 
@@ -99,6 +102,9 @@ S3는 AWS의 파일 서버입니다.
 ## 목표
 - IaaS에 대한 이해
 - 컴퓨터를 임대하는 개념에 대한 이해
+
+## 온라인 강의
+https://www.youtube.com/watch?v=Pv2yDJ2NKQA
 
 ## EC2
 리눅스의 주요명령을 사용할 수 있어야 합니다. 
@@ -168,6 +174,9 @@ S3는 AWS의 파일 서버입니다.
 - CDN에 대한 이해
 - 분산된 인프라의 효용에 대한 이해
 
+## 온라인 강의 
+https://opentutorials.org/module/3838
+
 ## CloudFront의 동작원리
 ![](./AWS/cloudfront.png)
 
@@ -188,6 +197,9 @@ S3는 AWS의 파일 서버입니다.
 # Middleware - PHP
 backend, middle, php, application server의 개념을 이해한다.
 
+## 온라인 강의
+https://opentutorials.org/course/3130
+
 ## 절차
 1. `sudo apt update && sudo apt install php`
 2. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
@@ -200,6 +212,10 @@ backend, middle, php, application server의 개념을 이해한다.
 ## 목표
 - 데이터베이스의 이해 
 - 클라우드 환경에서 운영하는 방법의 이해
+
+## 데이터베이스 강의 
+- mysql : https://opentutorials.org/course/3161
+- oracle : https://opentutorials.org/module/4192
 
 ## 절차 
 1. RDS 인스턴스 생성 
@@ -234,6 +250,9 @@ INSERT INTO topic (id,title,description) VALUES(3, 'CF', 'CF is ..');
 ## 목표
 - 데이터베이스를 웹프로젝트에 도입
 - 데이터베이스를 이용하는 이유에 대한 이해 
+
+## 온라인강의 
+https://opentutorials.org/course/3167
 
 ## 절차 
 1. `sudo apt install php-mysql` : php & mysql 연동
@@ -286,6 +305,15 @@ $sql = 'SELECT * FROM topic';
 3. 보안 그룹이 RDS에 연결될 수 있도록 조치한다. 이전 인스턴스의 보안 그룹을 재사용하는 것이 바람직하다. 
 
 # Launch Template
+
+## 목표 
+간편하게 자주 사용하는 설정을 적용해서 인스턴스를 만들고 싶다. 
+
+## 온라인 강의
+https://youtu.be/ue7Rk20p_EA
+
+
+## 절차
 1. Launch Template은 자주 생성하는 인스턴스의 설정을 저장했다가 원클릭으로 인스턴스를 생성해주는 기능이다.  온라인 강의 : https://youtu.be/ue7Rk20p_EA
 2. EC2 인스턴스를 이용해서 이미지를 생성한다. 
 3. 생성된 이미지로 Launch Template을 생성한다. 
@@ -294,6 +322,9 @@ $sql = 'SELECT * FROM topic';
 
 # Scale out (주인공 : ELB)
 Scale up은 하나의 컴퓨터 사양을 높이는 방법이고, Scale out은 여러대의 컴퓨터가 협력해서 하나의 일을 수행하도록 하는 방법이다. ELB를 이용해서 scale out 하는 방법을 익힌다. 
+
+## 온라인 강의
+https://youtu.be/s9FHdj6jd_U
 
 ## 단순한 분산 컴퓨팅
 1. EC2
@@ -333,8 +364,9 @@ https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
 
 ### jMeter
 1. jMeter 다운로드 후 실행 : https://github.com/egoingsb/offline/blob/master/AWS/jmeter-5.3.zip
-1. Thread Group > Http Request > Summary Report 추가
-1. Thread Group : Number of thread 1, Loop Count 100
+2. Thread Group > Http Request > Summary Report 추가
+3. Thread Group : Number of thread 1, Loop Count 100
+4. 온라인 강의 : https://www.youtube.com/watch?v=1AyxqIePusA
 
 ### AutoScaling 절차
 1. Target group 생성 : AutoScaling으로 만들어진 인스턴스가 자동으로 등록된다. 
