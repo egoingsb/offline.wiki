@@ -548,6 +548,48 @@ header('Location: index.php');
     ```php $conn = mysqli_connect($_SERVER['DBHOST'], $_SERVER['DBUSER'], $_SERVER['DBPASSWORD'], 'mydb');```
 
 
+# Serverless (Lambda + API Gateway)
+
+## Lambda
+1. 함수생성
+   1. 새로작성 선택
+   2. 함수 이름 작성
+   3. 런타임 - Python 3.8
+   4. 함수생성 버튼 클릭
+2. lambda_handler(event, context)함수 작성
+   1. `https://raw.githubusercontent.com/egoingsb/offline/master/AWS/lambda.py` 를 에디터에 입력
+   2. Deploy 버튼 클릭
+
+## API gateway
+1. API 유형선택
+   1. HTTP API 구축선택
+2. API 생성 화면
+   1. API 이름의 값으로 `/` 입력
+   2. 검토 및 생성 버튼 클릭
+   3. 생성 버튼
+3. `/` 경로 설정
+   1. 사이드바에서 경로 선택
+      1. create 버튼 클릭
+      2. `/` 입력 후 생성 버튼 클릭
+      3. `any` 선택 후 통합연결 버튼 클릭
+   2. 통합
+      1. 통합 생성 및 연결 버튼 클릭
+      2. 통합 대상에서 통합 유형으로 lambda 선택
+      3. 통합 세부 정보에서 통합대상으로 이전에 생성한 Lambda 함수 선택
+      4. 생성 버튼 클릭
+4. `/{id}` 경로 설정
+   1. 사이드바에서 경로 선택
+      1. create 버튼 클릭
+      2. `/{id}` 입력 후 생성 버튼 클릭
+      3. `any` 선택 후 통합연결 버튼 클릭
+   2. 통합
+      1. 통합 생성 및 연결 버튼 클릭
+      2. 통합 대상에서 통합 유형으로 lambda 선택
+      3. 통합 세부 정보에서 통합대상으로 이전에 생성한 Lambda 함수 선택
+      4. 생성 버튼 클릭
+
+
+<!-- 
 # Lambda + API Gateway + S3
 
 ## S3
@@ -622,4 +664,4 @@ exports.handler = async (event) => {
 ```json
 {"statusCode":200,"body":"[{\"id\":1,\"title\":\"ec2\",\"description\":\"ec2 is ...\"},{\"id\":2,\"title\":\"rds\",\"description\":\"rds is ...\"},{\"id\":3,\"title\":\"lambda\",\"description\":\"lambda is ...\"}]"}
 ```
-
+ -->
