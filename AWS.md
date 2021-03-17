@@ -550,7 +550,12 @@ header('Location: index.php');
 
 # Serverless (Lambda + API Gateway)
 
-## Lambda
+# Lambda
+
+## 온라인 강의
+https://www.youtube.com/watch?v=t8sjTFM_tfE
+
+## 절차
 1. 함수생성
    1. 새로작성 선택
    2. 함수 이름 작성
@@ -560,7 +565,12 @@ header('Location: index.php');
    1. `https://raw.githubusercontent.com/egoingsb/offline/master/AWS/lambda.py` 를 에디터에 입력
    2. Deploy 버튼 클릭
 
-## API gateway
+# API gateway
+
+## 온라인 강의
+https://youtu.be/60goWpADp-I
+
+## 절차
 1. API 유형선택
    1. HTTP API 구축선택
 2. API 생성 화면
