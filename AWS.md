@@ -310,6 +310,16 @@ $sql = 'SELECT * FROM topic';
 </html>
 ```
 
+# Scalability
+1. 준비
+  1. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. https://raw.githubusercontent.com/egoingsb/offline/master/AWS/loadtest.php
+  1. Jmeter
+    1. jMeter 다운로드 후 실행 : https://github.com/egoingsb/offline/blob/master/AWS/jmeter-5.3.zip
+    1. Thread Group > Http Request > Summary Report 추가
+    1. Thread Group : Number of thread 1, Loop Count 100
+    1. 온라인 강의 : https://www.youtube.com/watch?v=1AyxqIePusA
+
+
 # Scale up 
 1. 더 높은 사양의 인스턴스로 교체한다. 이때 ip 주소가 변경되는 문제는 도메인 주소를 부여하는 것을 통해서 ip 주소의 변동성에 대응 할 수 있다.
 2. EC2 인스턴스를 이미지로 만든다.
@@ -342,7 +352,6 @@ https://youtu.be/s9FHdj6jd_U
 ## 단순한 분산 컴퓨팅
 1. EC2
     1. AMI 이미지를 이용해서 인스턴스 두개를 만든다. RDS에 접속이 가능한 보안그룹을 선택하거나 설정한다. 
-    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
 1. Target group
     1. 타겟 그룹은 ELB에 장착될 인스턴스들을 지정한다. 
     2. 타겟그룹을 생성한다. 
@@ -370,14 +379,6 @@ https://youtu.be/s9FHdj6jd_U
 
 ## AutoScaling
 자동으로 인스턴스의 숫자가 변경되도록 하는 기능
-
-
-
-### jMeter
-1. jMeter 다운로드 후 실행 : https://github.com/egoingsb/offline/blob/master/AWS/jmeter-5.3.zip
-2. Thread Group > Http Request > Summary Report 추가
-3. Thread Group : Number of thread 1, Loop Count 100
-4. 온라인 강의 : https://www.youtube.com/watch?v=1AyxqIePusA
 
 ### AutoScaling 절차
 1. Target group 생성 : AutoScaling으로 만들어진 인스턴스가 자동으로 등록된다. 
