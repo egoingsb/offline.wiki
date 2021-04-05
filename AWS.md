@@ -342,7 +342,7 @@ https://youtu.be/s9FHdj6jd_U
 ## 단순한 분산 컴퓨팅
 1. EC2
     1. AMI 이미지를 이용해서 인스턴스 두개를 만든다. RDS에 접속이 가능한 보안그룹을 선택하거나 설정한다. 
-    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. 예) `<?php print($_SERVER['SERVER_ADDR']); ?>`
+    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
 1. Target group
     1. 타겟 그룹은 ELB에 장착될 인스턴스들을 지정한다. 
     2. 타겟그룹을 생성한다. 
@@ -371,9 +371,7 @@ https://youtu.be/s9FHdj6jd_U
 ## AutoScaling
 자동으로 인스턴스의 숫자가 변경되도록 하는 기능
 
-### php 코드
-CPU 점유율을 기준으로 인스턴스가 조정되도록 설정하기 위해서 아래와 같은 코드를 위치시킨다. 
-https://github.com/egoingsb/offline/blob/master/AWS/loadtest.php
+
 
 ### jMeter
 1. jMeter 다운로드 후 실행 : https://github.com/egoingsb/offline/blob/master/AWS/jmeter-5.3.zip
