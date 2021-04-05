@@ -244,7 +244,13 @@ https://opentutorials.org/course/3130
 1. 데이터베이스 선택
    - `use mydb;`
 1. 테이블 생성 
-   - `CREATE TABLE topic(id int NOT NULL AUTO_INCREMENT PRIMARY KEY, title char(20) NOT NULL, description TINYTEXT, thumbnail varchar(200) NULL);`
+   - ```
+   CREATE TABLE topic(
+       id int NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+       title char(20) NOT NULL, 
+       description TINYTEXT, 
+       thumbnail varchar(200) NULL
+    );```
 1. 데이터 입력 
 ```sql
 INSERT INTO topic (id,title,description) VALUES(1, 'S3', 'S3 is ..');
