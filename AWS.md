@@ -244,8 +244,7 @@ https://opentutorials.org/course/3130
 1. 데이터베이스 선택
    - `use mydb;`
 1. 테이블 생성 
-   - ```
-   CREATE TABLE topic(
+   - ```CREATE TABLE topic(
        id int NOT NULL AUTO_INCREMENT PRIMARY KEY, 
        title char(20) NOT NULL, 
        description TINYTEXT, 
