@@ -342,7 +342,7 @@ https://youtu.be/s9FHdj6jd_U
 ## 단순한 분산 컴퓨팅
 1. EC2
     1. AMI 이미지를 이용해서 인스턴스 두개를 만든다. RDS에 접속이 가능한 보안그룹을 선택하거나 설정한다. 
-    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. 예) <?php print($_SERVER['SERVER_ADDR']); ?>
+    1. 웹페이지의 내용을 구분할 수 있도록 각 서버의 ip address 가 출력되도록 한다. 예) `<?php print($_SERVER['SERVER_ADDR']); ?>`
 1. Target group
     1. 타겟 그룹은 ELB에 장착될 인스턴스들을 지정한다. 
     2. 타겟그룹을 생성한다. 
