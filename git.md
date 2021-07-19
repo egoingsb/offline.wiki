@@ -5,6 +5,9 @@
 - vscode : https://code.visualstudio.com/ (코드 에디터 프로그램, 포터블 버전은 사용하지 말아주세요)
 (설치 방법 영상 소개 : https://youtu.be/HKeB8oRto_I)
 
+# 가입해주세요
+- http://github.com
+
 # 강사가 설치를 특별히 요청했을 때만 설치해주세요. 
 - snipaste : https://www.snipaste.com/ (스크린캡처 프로그램. 선택사항)
 - sourcetree : https://www.sourcetreeapp.com/
@@ -64,8 +67,7 @@ $ git config --global user.name "John Doe"
 $ git config --global user.email johndoe@example.com
 ```
 
-# 가입해주세요
-- http://github.com
+
 
 # 손깃
 - https://docs.google.com/spreadsheets/d/19YyV5CqNCZDzrkJI6H0FNhkR4AOwh-r0CcwSZBP1hhM/edit?usp=sharing
