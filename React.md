@@ -15,6 +15,73 @@
 - 변경점 : https://github.com/egoing/react-tutorial-steps/commit/8a8c4c05a2bee99c7f3b48cb3578d95042ef9cd7
 - 실습 : https://stackblitz.com/edit/react-step-0
 
+# step0 
+## 목표
+React 없이 애플리케이션을 만들 수 있다. 
+```html
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <script>
+            data=[
+                { id: 1, title: "html", description: "html is..." },
+                { id: 2, title: "css", description: "css is..." },
+                { id: 3, title: "js", description: "js is..." }
+            ]
+            selected_id = null;
+            function refreshNav(){
+                var navTag = '';
+                for(var i=0; i<data.length; i++){
+                    navTag += `
+                        <li>
+                            <a href="#" onclick="refreshArticle(${data[i].id});">
+                                ${data[i].title}
+                            </a>
+                        </li>
+                    `;
+                }
+                document.querySelector('#nav').innerHTML = navTag;    
+            }            
+            function refreshArticle(id){
+                var title = 'Welcome';
+                var desc = 'Hello, WEB';
+                if(id !== null){
+                    for(var i=0; i<data.length; i++){
+                        if(data[i].id === id){
+                            title = data[i].title;
+                            desc = data[i].description;
+                        }
+                    }
+                }
+                var articleTag = `
+                    <h2>${title}</h2>
+                    ${desc}
+                `;
+                document.querySelector('article').innerHTML = articleTag;    
+            }
+        </script>
+        <header>
+            <h1><a href="#" onclick="refreshArticle()">WEB</a></h1>
+        </header>
+        <nav>
+            <ul id="nav">
+                
+            </ul>
+        </nav>
+        <article>
+
+        </article>
+        <script>            
+            refreshNav();
+            refreshArticle('Welcome', 'Hello, WEB');
+        </script>
+    </body>
+</html>
+```
+## 결과
+실습 : https://jsbin.com/joquyavate/edit?html,output
+
 # step1
 
 ## 목표
