@@ -492,8 +492,9 @@ ajax를 이용해서 리로드 없이 동적으로 데이터를 변경하고 싶
 
 ## 알아야 할 것
 useEffect - 사이드 이팩트란 무엇인가?
-react 에서 ajax 통신하는 방법
+react 에서 ajax 통신하는 방법 (https://devhints.io/js-fetch)
 .env.development.template => .env.development 로 변경해서 서버와 통신 할 REACT_APP_API_URL 값을 셋팅해줘야 한다.
+
 
 ## 순수자바스크립트로 구현한 예제
 https://stackblitz.com/edit/web-vanilla?file=index.html
