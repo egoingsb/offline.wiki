@@ -114,7 +114,7 @@ https://www.youtube.com/watch?v=Pv2yDJ2NKQA
 - 디렉토리 이동 : `cd`
 - 디렉토리 및 파일 삭제 : `rm`
 - 원격제어 : `ssh -i key.pem ubuntu@ip`
-- 업로드 : `scp -i key.pem * ubuntu@ip`
+- 업로드 : `scp -i key.pem * ubuntu@ip:/var/www/html`
 - VI
   - ESC => 명령어 모드
   - i => 입력 모드 
@@ -209,10 +209,11 @@ https://opentutorials.org/course/3130
 
 ## 절차
 1. `sudo apt update && sudo apt install php`
-2. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
-3. index.php를 만든다.
+1. sudo cp /usr/lib/php/7.4/php.ini-development /etc/php/7.4/apache2/php.ini; sudo service apache2 restart; # php의 환경설정을 개발모드로 전환한다. 
+1. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
+1. index.php를 만든다.
    - `https://raw.githubusercontent.com/egoingsb/offline/master/AWS/simple.php`  
-4. `tail -f /var/log/apache2/error.log` : apache, php의 오류를 출력한다. 
+1. `tail -f /var/log/apache2/error.log` : apache, php의 오류를 출력한다. 
 
 
 # RDS - Database - MySQL
