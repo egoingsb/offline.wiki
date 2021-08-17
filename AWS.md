@@ -211,9 +211,12 @@ https://opentutorials.org/course/3130
 1. `sudo apt update && sudo apt install php`
 1. sudo cp /usr/lib/php/7.4/php.ini-development /etc/php/7.4/apache2/php.ini; sudo service apache2 restart; # php의 환경설정을 개발모드로 전환한다. 
 1. remote : `sudo chmod -R 777 /var/www/html` # 실습의 편의를 위해서 보안을 낮은 수준으로 설정했습니다. 현실에서는 이렇게 하면 안됩니다. 
-1. index.php를 만든다.
-   - `https://raw.githubusercontent.com/egoingsb/offline/master/AWS/simple.php`  
 1. `tail -f /var/log/apache2/error.log` : apache, php의 오류를 출력한다. 
+1. 배열을 이용한 index.php를 만든다.
+    - `wget -O index.php https://raw.githubusercontent.com/egoingsb/offline/master/AWS/index.array.php`  
+1. json을 이용한 index.php를 만든다. 
+    - `wget https://raw.githubusercontent.com/egoingsb/offline/master/AWS/topic.json`
+    - `wget -O index.php https://raw.githubusercontent.com/egoingsb/offline/master/AWS/index.json.php`
 
 
 # RDS - Database - MySQL
