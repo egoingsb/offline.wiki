@@ -1,4 +1,4 @@
-```
+```python3
 from flask import Flask, request, redirect
 import time
 import sqlite3
