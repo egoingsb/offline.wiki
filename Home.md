@@ -4,3 +4,4 @@
 * [[WEB1]]
 * [[AWS]]
 * [[react]]
+* [[Flask-SQLite]]
