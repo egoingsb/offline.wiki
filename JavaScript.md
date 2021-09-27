@@ -56,7 +56,15 @@
 
 # Ajax + Restful API 예제
 
-## python3 예제
+```
+/app.py
+/templates/index.html
+
+pip3 install flask
+python3 app.py
+```
+
+## python3 예제 - app.py
 ```python3
 import random
 from flask import Flask, request, redirect, send_from_directory, render_template, make_response, make_response, Response
@@ -155,7 +163,7 @@ if __name__ == '__main__':
 	app.run(debug=True)
 ```
 
-## html+javascript 예제 
+## html+javascript 예제 - index.html
 ```html
 <html>
     <body>
