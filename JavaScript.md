@@ -87,6 +87,20 @@ def topics(topic_id):
         db = sqlite3.connect('topics.db')
         db.row_factory = sqlite3.Row
         cursor = db.cursor()
+        cursor.execute("SELECT count(name) FROM sqlite_master WHERE type='table' AND name='topic'")
+        if cursor.fetchone()[0] == 1:
+            print('Table exist')
+        else:
+            sql = """
+                CREATE TABLE "topic" (
+                    "id"	INTEGER,
+                    "title"	TEXT,
+                    "body"	TEXT,
+                    PRIMARY KEY("id" AUTOINCREMENT)
+                )
+            """
+            cursor.execute(sql)
+            db.commit()
         
         if request.method == 'GET':
             if topic_id == None:
@@ -161,6 +175,7 @@ def index(path):
 
 if __name__ == '__main__':
 	app.run(debug=True)
+
 ```
 
 ## html+javascript 예제 - index.html
