@@ -1,5 +1,9 @@
+## 회원가입
+* [AWS](https://aws.amazon.com/)
+* [Airtable](https://airtable.com)
+
 ## 설치 
-* [visual studio code](https://code.visualstudio.com/)
+* [Visual Studio Code](https://code.visualstudio.com/)
 * [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
 
 ## sql
