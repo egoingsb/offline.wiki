@@ -1,3 +1,7 @@
+## 설치 
+* [visual studio code](https://code.visualstudio.com/)
+* [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
+
 ## sql
 ```sql
 CREATE DATABASE `topics`;
@@ -15,6 +19,8 @@ CREATE TABLE `topic` (
   `author_id` int DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB;
+
+
 ```
 
 
