@@ -5,6 +5,7 @@
 ## 설치 
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
+* [python](https://www.python.org/)
 
 ## sql
 ```sql
