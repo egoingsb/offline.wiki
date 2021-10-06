@@ -67,3 +67,6 @@ cursor.execute(sql, (title, body))
 connection.commit()
 
 ```
+
+## WEB App
+(source)[https://github.com/egoingsb/offline/commit/2bd2686f92fbe665ce222e2dccbda7bc53407182]
