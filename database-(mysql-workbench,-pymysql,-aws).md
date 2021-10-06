@@ -69,4 +69,4 @@ connection.commit()
 ```
 
 ## WEB App
-(source)[https://github.com/egoingsb/offline/commit/2bd2686f92fbe665ce222e2dccbda7bc53407182]
+[source](https://github.com/egoingsb/offline/blob/2bd2686f92fbe665ce222e2dccbda7bc53407182/flask/app.mysql.py)
