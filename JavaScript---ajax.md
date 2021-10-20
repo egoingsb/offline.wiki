@@ -1,11 +1,17 @@
 # Ajax + Restful API 예제
-
+## 설정 방법
 ```
+아래와 같이 파일을 위치합니다. 
 /app.py
 /templates/index.html
 
+플라스크를 설치합니다. 
 pip3 install flask
+
+실행합니다. 
 python3 app.py
+
+http://localhost:5000/ 으로 접속했을 때 CRUD 기능을 갖춘 웹애플리케이션이 뜨면 됩니다. 
 ```
 
 ## python3 예제 - app.py
