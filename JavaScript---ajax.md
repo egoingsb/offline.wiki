@@ -59,7 +59,7 @@ def topics(topic_id):
                 topics = cursor.fetchall()
                 output = []
                 for topic in topics:
-                    output.append({'id':topic['id'], 'title':topic['title']})
+                    output.append({'id':topic['id'], 'title':topic['title'], 'body':topic['body']})
                 resp.set_data(json.dumps(output))
                 return resp
             else:
