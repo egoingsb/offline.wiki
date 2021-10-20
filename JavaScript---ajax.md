@@ -1,5 +1,3 @@
-
-```
 # Ajax + Restful API 예제
 
 ```
