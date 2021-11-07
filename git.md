@@ -27,12 +27,12 @@ git config --global --add difftool.kdiff3.trustExitCode false
 ```
 ### macos 
 ```
-git config --add merge.tool kdiff3
-git config --add mergetool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
-git config --add mergetool.kdiff3.trustExitCode false
-git config --add diff.guitool kdiff3
-git config --add difftool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
-git config --add difftool.kdiff3.trustExitCode false
+git config --global --add merge.tool kdiff3
+git config --global --add mergetool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
+git config --global --add mergetool.kdiff3.trustExitCode false
+git config --global --add diff.guitool kdiff3
+git config --global --add difftool.kdiff3.path /Applications/kdiff3.app/Contents/MacOS/kdiff3 
+git config --global --add difftool.kdiff3.trustExitCode false
 ```
 
 ## p4merge 
