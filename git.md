@@ -46,6 +46,13 @@ git config --global mergetool.p4merge.path 'C:\Program Files\Perforce\p4merge.ex
 
 한글이 깨지는 경우 : `Configure > Regional Settings > File Encoding for A > "UTF-8 BOM"` 으로 변경
 
+## beyond compare
+### Mac
+menu>install command line tools 실행 후
+```git config --global diff.tool bc3
+git config --global merge.tool bc3
+git config --global mergetool.bc3.trustExitCode true```
+
 # 문제 해결
 - git commit 명령을 입력했을 때 아래와 같은 오류가 나온다면
 ```
