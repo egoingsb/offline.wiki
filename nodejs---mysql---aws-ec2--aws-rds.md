@@ -30,3 +30,18 @@
 
 # main.js를 실행합니다.
 1. npm install 로 의존성을 설치합니다.
+1. 접속이 안됩니다. 
+
+```
+events.js:174
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: connect ETIMEDOUT
+    at Connection._handleConnectTimeout (/home/ubuntu/node.js-mysql/node_modules/mysql/lib/Connection.js:419:13)
+```
+
+# db가 접속 가능하게 설정을 바꿉니다. 
+1. db 인스턴스의 VPC 보안그룹을 클릭합니다. 
+1. 인바운드 편집을 선택합니다.
+1. 유형에 MySQL을 선택합니다. 소스에 EC2의 보안그룹의 이름을 입력합니다. 
