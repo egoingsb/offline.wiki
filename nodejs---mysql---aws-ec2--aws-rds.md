@@ -14,6 +14,15 @@
 # ec2 인스턴스에 접속합니다.
 1. ssh -i KEY_PAIR_NAME.pem ubuntu@PUBLIC_IP_ADDRESS
 
+# db가 접속 가능하게 설정을 바꿉니다. 
+1. db 인스턴스의 VPC 보안그룹을 클릭합니다. 
+1. 인바운드 편집을 선택합니다.
+1. 유형에 MySQL을 선택합니다. 소스에 EC2의 보안그룹의 이름을 입력합니다. 
+
+# DB에  접속합니다.
+1. sudo apt update && sudo apt install mysql-client -y
+1. mysql -hHOST_NAME -uadmin -p
+
 # npm을 설치합니다.
 1. sudo apt update && sudo apt install npm -y
 
@@ -41,7 +50,3 @@ Error: connect ETIMEDOUT
     at Connection._handleConnectTimeout (/home/ubuntu/node.js-mysql/node_modules/mysql/lib/Connection.js:419:13)
 ```
 
-# db가 접속 가능하게 설정을 바꿉니다. 
-1. db 인스턴스의 VPC 보안그룹을 클릭합니다. 
-1. 인바운드 편집을 선택합니다.
-1. 유형에 MySQL을 선택합니다. 소스에 EC2의 보안그룹의 이름을 입력합니다. 
