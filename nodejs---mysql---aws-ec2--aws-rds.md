@@ -1,3 +1,10 @@
+# RDS로 데이터 베이스를 생성합니다. 
+1. 생성방식 : 손쉬운 생성 
+1. 구성 : MySQL 
+1. 인스턴스 크기 : 프리티어 
+1. 마스터 사용자 이름 : admin
+1. 마스터 암호 : 111111
+
 # ec2 인스턴스를 만듭니다. 
 1. os : ubuntu 20
 1. instance type : micro 
@@ -7,7 +14,19 @@
 # ec2 인스턴스에 접속합니다.
 1. ssh -i KEY_PAIR_NAME.pem ubuntu@PUBLIC_IP_ADDRESS
 
+# npm을 설치합니다.
+1. sudo apt update && sudo apt install npm -y
+
 # 인스턴스를 복제합니다.
 1. git clone https://github.com/web-n/node.js-mysql.git
 1. cd node.js-mysql
 
+# DB 설정을 합니다.
+1. cd lib
+1. cp db.template.js db.js
+1. nano db.js
+1. host, user, password, database를 변경합니다. 
+1. cd ..
+
+# main.js를 실행합니다.
+1. npm install 로 의존성을 설치합니다.
