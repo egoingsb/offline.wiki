@@ -12,6 +12,9 @@ https://jsbin.com/ciqacib/5/edit?html,output
 # Fetch API 이용
 https://jsbin.com/sudagey/edit?html,output
 
+# async, await 이용 
+https://jsbin.com/berojuy/edit?html,output
+
 # Ajax + Restful API 예제
 ## 설정 방법
 ```
