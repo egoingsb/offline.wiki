@@ -1,3 +1,6 @@
+# DATA SOURCE 
+https://gorest.co.in/
+
 # 동기적인(synchronous) 통신 사례
 https://jsbin.com/lenuroh/1/edit?html,output
 통신 하는 동안 텍스트를 입력할 수 없음에 주목해주세요. 
