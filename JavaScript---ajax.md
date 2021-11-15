@@ -1,3 +1,14 @@
+# 동기적인(synchronous) 통신 사례
+https://jsbin.com/lenuroh/1/edit?html,output
+통신 하는 동안 텍스트를 입력할 수 없음에 주목해주세요. 
+
+# 비동기적인(asynchronous) 통신 사례
+https://jsbin.com/ciqacib/5/edit?html,output
+통신 하는 동안 텍스트를 입력할 수 있음에 주목해주세요. 
+
+# Fetch API 이용
+https://jsbin.com/sudagey/edit?html,output
+
 # Ajax + Restful API 예제
 ## 설정 방법
 ```
