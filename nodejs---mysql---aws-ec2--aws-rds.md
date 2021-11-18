@@ -1,20 +1,11 @@
 # 준비물 
+- github.com 가입
 - git : https://git-scm.com/
 - visual studio code : https://code.visualstudio.com/
 
-# ec2 인스턴스를 만듭니다. 
-1. os : ubuntu 20
-1. instance type : micro 
-1. security group : 22, 80, 3000 port 개방
-1. key-pair를 생성하고 다운로드 받습니다.
-
-# ec2 인스턴스에 접속합니다.
-1. ssh -i KEY_PAIR_NAME.pem ubuntu@PUBLIC_IP_ADDRESS
-
-# nodejs 를 설치합니다. 
-- sudo apt update && sudo apt install -y nodejs
-
 # 저장소를 만들고 기본 코드를 작성합니다. 
+- `git init`
+simple.js
 ```js
 var http = require('http');
 var app = http.createServer(function(request,response){
@@ -31,6 +22,30 @@ var app = http.createServer(function(request,response){
 });
 app.listen(80);
 ```
+- `git add simple.js && git commit -m "simple.js"`
+
+# 원격저장소를 만들고 push 합니다. 
+- `git push -u origin master`
+
+# ec2 인스턴스를 만듭니다. 
+1. os : ubuntu 20
+1. instance type : micro 
+1. security group : 22, 80, 3000 port 개방
+1. key-pair를 생성하고 다운로드 받습니다.
+
+# ec2 인스턴스에 접속합니다.
+1. ssh -i KEY_PAIR_NAME.pem ubuntu@PUBLIC_IP_ADDRESS
+
+# ssh-key를 만듭니다. 
+1. `ssh-keygen`
+1. `cat ~/.ssh/id.rsa.pub`로 파일의 내용을 복사해서 github.com > settings > SSH 에 등록합니다. 
+1. `git clone RPOSITORY_URL .` 저장소를 복제합니다. 
+
+# nodejs 를 설치합니다. 
+- sudo apt update && sudo apt install -y nodejs
+
+# 실행합니다. 
+1. `sudo node simple.js`
 
 # RDS로 데이터 베이스를 생성합니다. 
 1. 생성방식 : 손쉬운 생성 
