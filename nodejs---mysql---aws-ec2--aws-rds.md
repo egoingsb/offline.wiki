@@ -3,8 +3,7 @@
 - git : https://git-scm.com/
 - visual studio code : https://code.visualstudio.com/
 
-# 저장소를 만들고 기본 코드를 작성합니다. 
-- `git init`
+# 기본 코드를 작성합니다. 
 simple.js
 ```js
 var http = require('http');
@@ -22,6 +21,18 @@ var app = http.createServer(function(request,response){
 });
 app.listen(80);
 ```
+
+# 실행합니다. 
+1. `node simple.js`
+
+# pm2를 이용합니다. 
+1. `npm install --global pm2`
+1. `pm2 simple.js --watch --no-daemon`
+1. `pm2 status`
+1. `pm2 delete PROCESS_ID`
+# 저장소를 만들고 기본 코드를 작성합니다. 
+- `git init`
+
 - `git add simple.js && git commit -m "simple.js"`
 
 # 원격저장소를 만들고 push 합니다. 
@@ -46,6 +57,14 @@ app.listen(80);
 
 # 실행합니다. 
 1. `sudo node simple.js`
+
+
+# npm을 설치합니다.
+1. sudo apt update && sudo apt install npm -y
+
+# pm2를 사용합니다. 
+1. `npm install --global pm2`
+1. `pm2 start simple.js`
 
 # RDS로 데이터 베이스를 생성합니다. 
 1. 생성방식 : 손쉬운 생성 
@@ -114,9 +133,6 @@ INSERT INTO `topic` VALUES (5,'MongoDB','MongoDB is ...','2018-01-30 12:31:03',1
 참고 : https://kogle.tistory.com/87
 
 
-# npm을 설치합니다.
-1. sudo apt update && sudo apt install npm -y
-
 # 인스턴스를 복제합니다.
 1. git clone https://github.com/web-n/node.js-mysql.git
 1. cd node.js-mysql
@@ -132,7 +148,7 @@ INSERT INTO `topic` VALUES (5,'MongoDB','MongoDB is ...','2018-01-30 12:31:03',1
 1. npm install 로 의존성을 설치합니다.
 
 # main.js를 실행합니다.
-node main.js
+pm2 main.js
 
 # 접속합니다.
 http://PUBLIC_DNS_URL:3000
