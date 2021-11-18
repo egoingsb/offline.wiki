@@ -1,9 +1,6 @@
-# RDS로 데이터 베이스를 생성합니다. 
-1. 생성방식 : 손쉬운 생성 
-1. 구성 : MySQL 
-1. 인스턴스 크기 : 프리티어 
-1. 마스터 사용자 이름 : admin
-1. 마스터 암호 : 111111
+# 준비물 
+- git : https://git-scm.com/
+- visual studio code : https://code.visualstudio.com/
 
 # ec2 인스턴스를 만듭니다. 
 1. os : ubuntu 20
@@ -13,6 +10,34 @@
 
 # ec2 인스턴스에 접속합니다.
 1. ssh -i KEY_PAIR_NAME.pem ubuntu@PUBLIC_IP_ADDRESS
+
+# nodejs 를 설치합니다. 
+- sudo apt update && sudo apt install -y nodejs
+
+# 저장소를 만들고 기본 코드를 작성합니다. 
+```js
+var http = require('http');
+var app = http.createServer(function(request,response){
+    response.end(`
+    <h1><a href="index.html">WEB</a></h1>
+    <ul>
+        <li><a href="html.html">html</a></li>
+        <li><a href="nodejs.html">nodejs</a></li>
+        <li><a href="mysql.html">mysql</a></li>
+    </ul>
+    <h2>Welcome</h2>
+    Hello WEB!!    
+    `);
+});
+app.listen(80);
+```
+
+# RDS로 데이터 베이스를 생성합니다. 
+1. 생성방식 : 손쉬운 생성 
+1. 구성 : MySQL 
+1. 인스턴스 크기 : 프리티어 
+1. 마스터 사용자 이름 : admin
+1. 마스터 암호 : 111111
 
 # db가 접속 가능하게 설정을 바꿉니다. 
 1. db 인스턴스의 VPC 보안그룹을 클릭합니다. 
