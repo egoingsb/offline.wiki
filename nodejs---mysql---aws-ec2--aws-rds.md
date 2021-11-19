@@ -81,7 +81,8 @@ app.listen(80);
 # DB에  접속합니다.
 1. sudo apt update && sudo apt install mysql-client -y
 1. mysql -hHOST_NAME -uadmin -p
-
+1. create database myapp; 
+1. use myapp;
 # 데이터를 입력합니다. 
 ```sql
 --
