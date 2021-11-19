@@ -152,3 +152,7 @@ pm2 main.js
 
 # 접속합니다.
 http://PUBLIC_DNS_URL:3000
+
+# 리부팅 시에 자동으로 실행되도록 합니다. 
+1. `sudo crontab -e`에서 아래 내용을 추가
+1. `@reboot sudo pm2 start /home/ubuntu/nodejs-aws/3.js`
