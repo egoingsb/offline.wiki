@@ -1,3 +1,6 @@
+## 아래 google docs로 대체 되었습니다. 
+https://docs.google.com/document/d/1M2qKOseysYz42YtwV7gFpIO5Dz3bu7N0xC36kITXHjc/edit#heading=h.rvo5f8tpfb5v
+
 ## https://bit.ly/_AWS_ 을 브라우저에 입력해서 이곳으로 올 수 있어요. 
 
 # 수업의 목표
