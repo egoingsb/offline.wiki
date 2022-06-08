@@ -4,6 +4,7 @@
 - git : https://git-scm.com/ (git 설치 프로그램, 깃이 설치되는 경로를 변경하지 말아주세요)<br>맥에서는 터미널을 열고 git 명령어를 입력하면 자동으로 설치가 됩니다.
 - vscode : https://code.visualstudio.com/ (코드 에디터 프로그램, 포터블 버전은 사용하지 말아주세요)
 (설치 방법 영상 소개 : https://youtu.be/HKeB8oRto_I)
+- kdiff3 : http://kdiff3.sourceforge.net/ (비교 프로그램)
 
 # 가입해주세요
 - http://github.com
@@ -14,7 +15,7 @@
 설치할 때 Registration 항목에서 bitbucket server 말고 bitbucket을 선택해주세요. bitbucket에 회원가입을 해야 설치할 수 있습니다. 인터넷 익스플로어와 같이 오래된 브라우저에서는 설치가 안되는 경우가 있습니다.크롬을 이용해주세요. (깃 클라이언트. 강사가 설치를 요청할 때 설치해주세요.)
 
 ## kdiff3 
-http://kdiff3.sourceforge.net/ (비교 프로그램. 강사가 설치를 요청할 때 설치해주세요.)
+설정방법
 ### windows
 ```
 git config --global --add merge.tool kdiff3
